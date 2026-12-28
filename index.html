@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentin Avdonin — DevOps / SRE / Platform Engineer</title>
+  <meta name="description" content="Production infrastructure, repeatable IaC, progressive GitOps delivery, internal ops tooling, and observability stacks." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-elev: #111827;
+      --card: #131c2e;
+      --border: #273449;
+      --border-strong: #3b4f6e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --blue: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 420px at 88% -6%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(760px 400px at 10% 10%, rgba(16, 185, 129, 0.09), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.8);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 46px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.6px;
+      margin-bottom: 18px;
+    }
+    .pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -1.4px;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      font-size: 20px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .subtitle .sep { color: var(--blue); margin: 0 6px; }
+    .lead {
+      color: #cbd5e1;
+      max-width: 560px;
+      font-size: 15.5px;
+      margin-bottom: 26px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--blue); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      border-color: transparent;
+    }
+    .btn-primary:hover { border-color: rgba(255,255,255,0.3); }
+
+    /* Terminal status panel */
+    .terminal {
+      background: #080c17;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+    }
+    .term-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 16px;
+      background: #0d1424;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+    .term-title { margin-left: auto; }
+    .term-body {
+      padding: 18px 20px;
+      font-family: var(--mono);
+      font-size: 12.8px;
+      line-height: 1.9;
+    }
+    .t-row { display: flex; justify-content: space-between; gap: 12px; }
+    .t-key { color: var(--muted); }
+    .t-ok { color: #34d399; }
+    .t-blue { color: var(--blue); }
+    .t-ind { color: var(--indigo); }
+    .t-amb { color: #fbbf24; }
+
+    /* Sections */
+    section { padding: 38px 0; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 4px;
+    }
+    h2 { font-size: 24px; letter-spacing: -0.4px; }
+    .sec-note { font-size: 13px; color: var(--dim); font-family: var(--mono); }
+
+    /* Flow map */
+    .flow-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(175px, 1fr));
+      gap: 14px;
+      min-width: 900px;
+    }
+    .flow-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .flow-step:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .flow-step[data-c="indigo"] { border-top-color: var(--indigo); }
+    .flow-step[data-c="cyan"] { border-top-color: #06b6d4; }
+    .flow-step[data-c="emerald"] { border-top-color: var(--emerald); }
+    .flow-step[data-c="amber"] { border-top-color: var(--amber); }
+    .step-num { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+    .step-name { font-weight: 700; font-size: 14.5px; }
+    .step-desc { font-size: 12.5px; color: var(--muted); }
+
+    /* Project cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title { font-size: 17px; font-weight: 700; color: var(--text); }
+    .card p { color: var(--muted); font-size: 14px; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.5);
+      font-size: 12.5px;
+      font-family: var(--mono);
+      color: var(--dim);
+    }
+    .card-foot a { color: var(--blue); }
+
+    /* Stack matrix */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .stack-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .stack-box h3 {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+    .stack-box p { font-size: 13.5px; color: #cbd5e1; }
+
+    /* Footer */
+    footer {
+      margin-top: 44px;
+      padding: 28px 0 42px;
+      border-top: 1px solid rgba(51, 65, 85, 0.55);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--blue); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 42px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://github.com/qwertqaze102-prog">
+        <span class="brand-dot"></span>
+        <span>qwertqaze102-prog</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#platform">Platform Map</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="pill">PRODUCTION INFRASTRUCTURE</div>
+        <h1>Valentin Avdonin</h1>
+        <div class="subtitle">DevOps<span class="sep">/</span>SRE<span class="sep">/</span>Platform Engineer</div>
+        <p class="lead">
+          I design and operate reliable production systems end-to-end: Terraform &amp; Ansible provisioning,
+          multi-environment Kubernetes GitOps, reusable CI/CD pipelines, internal operations tooling,
+          and metrics/logs/alerting stacks backed by runbooks.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/qwertqaze102-prog">GitHub Profile</a>
+          <a class="btn" href="https://github.com/qwertqaze102-prog/devops-portfolio-hub">Portfolio Hub</a>
+          <a class="btn" href="mailto:vavdonin.84@mail.ru">vavdonin.84@mail.ru</a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Platform status overview">
+        <div class="term-head">
+          <span class="dot dot-r"></span>
+          <span class="dot dot-y"></span>
+          <span class="dot dot-g"></span>
+          <span class="term-title">platform.status</span>
+        </div>
+        <div class="term-body">
+          <div class="t-row"><span class="t-key">opsforge</span><span class="t-ok">ci · docker · mit</span></div>
+          <div class="t-row"><span class="t-key">platform-gitops</span><span class="t-blue">kustomize · kubeconform</span></div>
+          <div class="t-row"><span class="t-key">infra-control-plane</span><span class="t-ind">terraform · ansible</span></div>
+          <div class="t-row"><span class="t-key">observability-suite</span><span class="t-amb">prom · loki · amtool</span></div>
+          <div class="t-row"><span class="t-key">pipeline-platform</span><span class="t-ok">gha · gitlab · jenkins</span></div>
+          <div class="t-row" style="margin-top:10px;border-top:1px solid #1e293b;padding-top:10px;">
+            <span class="t-key">release</span><span class="t-ok">v1.0.0 · 5/5 green</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Architecture</span>
+          <h2>End-to-End Platform Flow</h2>
+        </div>
+        <span class="sec-note">5 repositories · 1 coherent lifecycle</span>
+      </div>
+      <div class="flow-card">
+        <div class="flow">
+          <a class="flow-step" data-c="indigo" href="https://github.com/qwertqaze102-prog/infra-control-plane">
+            <span class="step-num">01 · PROVISION</span>
+            <span class="step-name">infra-control-plane</span>
+            <span class="step-desc">Terraform modules (network, compute, firewall) + Ansible hardening roles</span>
+          </a>
+          <a class="flow-step" data-c="blue" href="https://github.com/qwertqaze102-prog/pipeline-platform">
+            <span class="step-num">02 · BUILD &amp; TEST</span>
+            <span class="step-name">pipeline-platform</span>
+            <span class="step-desc">Reusable workflows for GitHub Actions, GitLab CI, and Jenkins</span>
+          </a>
+          <a class="flow-step" data-c="cyan" href="https://github.com/qwertqaze102-prog/platform-gitops">
+            <span class="step-num">03 · PROMOTE</span>
+            <span class="step-name">platform-gitops</span>
+            <span class="step-desc">Kustomize overlays + Argo CD progressive delivery (dev → stage → prod)</span>
+          </a>
+          <a class="flow-step" data-c="emerald" href="https://github.com/qwertqaze102-prog/opsforge">
+            <span class="step-num">04 · OPERATE</span>
+            <span class="step-name">opsforge</span>
+            <span class="step-desc">Flask API, Redis worker jobs, SQLite audit log, health checks &amp; /metrics</span>
+          </a>
+          <a class="flow-step" data-c="amber" href="https://github.com/qwertqaze102-prog/observability-suite">
+            <span class="step-num">05 · OBSERVE</span>
+            <span class="step-name">observability-suite</span>
+            <span class="step-desc">Prometheus, Alertmanager, Loki, Promtail, Blackbox, Grafana &amp; runbook</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Flagship Repositories</span>
+          <h2>Production-Oriented Projects</h2>
+        </div>
+        <span class="sec-note">MIT licensed · CI validated</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <a class="card-title" href="https://github.com/qwertqaze102-prog/opsforge">opsforge</a>
+            <img src="https://github.com/qwertqaze102-prog/opsforge/actions/workflows/ci.yml/badge.svg" alt="opsforge CI" />
+          </div>
+          <p>Internal operations platform with API-key auth, host inventory CRUD, HTTP health sweeps, Redis background jobs with retries, audit log, and Prometheus metrics.</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Redis</span><span class="tag">SQLite</span><span class="tag">Docker Compose</span><span class="tag">pytest</span>
+          </div>
+          <div class="card-foot">
+            <span>MIT · v1.0.0</span>
+            <a href="https://github.com/qwertqaze102-prog/opsforge">View repository →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <a class="card-title" href="https://github.com/qwertqaze102-prog/platform-gitops">platform-gitops</a>
+            <img src="https://github.com/qwertqaze102-prog/platform-gitops/actions/workflows/validate.yml/badge.svg" alt="platform-gitops CI" />
+          </div>
+          <p>Multi-environment GitOps monorepo with Kustomize overlays, Argo CD root app, restricted Pod Security Standards, NetworkPolicies, and revert rollback runbooks.</p>
+          <div class="tags">
+            <span class="tag">Kubernetes</span><span class="tag">Kustomize</span><span class="tag">Argo CD</span><span class="tag">kubeconform</span><span class="tag">NGINX Ingress</span>
+          </div>
+          <div class="card-foot">
+            <span>MIT · v1.0.0</span>
+            <a href="https://github.com/qwertqaze102-prog/platform-gitops">View repository →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <a class="card-title" href="https://github.com/qwertqaze102-prog/infra-control-plane">infra-control-plane</a>
+            <img src="https://github.com/qwertqaze102-prog/infra-control-plane/actions/workflows/ci.yml/badge.svg" alt="infra-control-plane CI" />
+          </div>
+          <p>Infrastructure control plane uniting Terraform dev/prod environments and modules with Ansible roles for base packages, SSH hardening, Docker, and node_exporter.</p>
+          <div class="tags">
+            <span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">tflint</span><span class="tag">Cloud-init</span><span class="tag">UFW / Fail2ban</span>
+          </div>
+          <div class="card-foot">
+            <span>MIT · v1.0.0</span>
+            <a href="https://github.com/qwertqaze102-prog/infra-control-plane">View repository →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <a class="card-title" href="https://github.com/qwertqaze102-prog/observability-suite">observability-suite</a>
+            <img src="https://github.com/qwertqaze102-prog/observability-suite/actions/workflows/ci.yml/badge.svg" alt="observability-suite CI" />
+          </div>
+          <p>Turnkey metrics, logging, probing, and alerting stack with unit-tested Prometheus rules, Alertmanager webhook receiver, provisioned Grafana dashboard, and TargetDown runbook.</p>
+          <div class="tags">
+            <span class="tag">Prometheus</span><span class="tag">Alertmanager</span><span class="tag">Loki</span><span class="tag">Grafana</span><span class="tag">Blackbox</span>
+          </div>
+          <div class="card-foot">
+            <span>MIT · v1.0.0</span>
+            <a href="https://github.com/qwertqaze102-prog/observability-suite">View repository →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <a class="card-title" href="https://github.com/qwertqaze102-prog/pipeline-platform">pipeline-platform</a>
+            <img src="https://github.com/qwertqaze102-prog/pipeline-platform/actions/workflows/ci.yml/badge.svg" alt="pipeline-platform CI" />
+          </div>
+          <p>Shared CI/CD templates for containerized services across GitHub Actions, GitLab CI, and Jenkins with delivery standards, hadolint linting, and a tested sample app.</p>
+          <div class="tags">
+            <span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">hadolint</span>
+          </div>
+          <div class="card-foot">
+            <span>MIT · v1.0.0</span>
+            <a href="https://github.com/qwertqaze102-prog/pipeline-platform">View repository →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <a class="card-title" href="https://github.com/qwertqaze102-prog/devops-portfolio-hub">devops-portfolio-hub</a>
+            <span class="tag" style="color:#6ee7b7;border-color:rgba(16,185,129,0.4);">INDEX</span>
+          </div>
+          <p>Single navigation hub connecting all five flagship repositories with live CI status badges, architecture map, license, and security policy.</p>
+          <div class="tags">
+            <span class="tag">Architecture</span><span class="tag">Mermaid</span><span class="tag">Docs</span><span class="tag">MIT</span>
+          </div>
+          <div class="card-foot">
+            <span>MIT · hub</span>
+            <a href="https://github.com/qwertqaze102-prog/devops-portfolio-hub">Open hub →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Toolbox</span>
+          <h2>Core Stack</h2>
+        </div>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-box">
+          <h3>Infrastructure &amp; OS</h3>
+          <p>Linux, Terraform, Ansible, Nginx, UFW / Fail2ban, Cloud-init</p>
+        </div>
+        <div class="stack-box">
+          <h3>Containers &amp; GitOps</h3>
+          <p>Docker, Docker Compose, Kubernetes, Kustomize, Argo CD</p>
+        </div>
+        <div class="stack-box">
+          <h3>CI/CD &amp; Quality</h3>
+          <p>GitHub Actions, GitLab CI, Jenkins, kubeconform, tflint, hadolint, ruff</p>
+        </div>
+        <div class="stack-box">
+          <h3>Observability &amp; Code</h3>
+          <p>Prometheus, Alertmanager, Grafana, Loki, Promtail, Python, Bash, PowerShell</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="wrap">
+    <div>Valentin Avdonin · DevOps / SRE / Platform Engineer</div>
+    <div>
+      <a href="mailto:vavdonin.84@mail.ru">vavdonin.84@mail.ru</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/qwertqaze102-prog">github.com/qwertqaze102-prog</a>
+    </div>
+  </footer>
+</body>
+</html>
