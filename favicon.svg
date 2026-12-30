@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#161614"/>
-  <circle cx="32" cy="32" r="21" fill="none" stroke="#38bdf8" stroke-width="3"/>
-  <polyline points="22 25 31 32 22 39" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="33" y1="39" x2="43" y2="39" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"/>
+  <style>
+    .box { fill: #ffffff; stroke: #afb8c1; }
+    .ink { stroke: #1f2328; }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #161b22; stroke: #484f58; }
+      .ink { stroke: #e6edf3; }
+    }
+  </style>
+  <rect class="box" x="4" y="4" width="56" height="56" rx="14" stroke-width="3"/>
+  <polyline class="ink" points="19 22 31 32 19 42" fill="none" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line class="ink" x1="33" y1="42" x2="46" y2="42" stroke-width="5.2" stroke-linecap="round"/>
 </svg>

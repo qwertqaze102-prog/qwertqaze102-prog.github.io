@@ -163,13 +163,16 @@
       place-items: center;
       width: 30px;
       height: 30px;
-      border-radius: 7px;
-      background: var(--ink);
-      color: var(--bg);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .brand:hover .brand-mark {
+      border-color: var(--ink);
+      background: var(--surface);
     }
     .nav-links {
       display: flex;
@@ -1061,14 +1064,6 @@
       border-radius: 10px;
     }
     .avatar-caption { padding: 0 2px; }
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      object-fit: cover;
-      border: 1px solid var(--line-strong);
-      display: block;
-    }
     @media (max-width: 780px) {
       .quick-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -1141,7 +1136,6 @@
       color: var(--accent-ink);
       border-color: var(--accent);
     }
-    .brand-mark { border-radius: 50%; }
     .avatar-card img { border-radius: 50%; }
     .stage-btn[aria-pressed="true"] {
       border-color: var(--accent);
@@ -1167,7 +1161,12 @@
     <div class="container">
       <div class="header-inner">
         <a class="brand" href="#top">
-          <img class="brand-mark" src="https://avatars.githubusercontent.com/u/291461895?v=4" alt="" width="30" height="30" />
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="5 7 11 12 5 17"/>
+              <line x1="12" y1="17" x2="19" y2="17"/>
+            </svg>
+          </span>
           <span class="brand-name" data-i18n="brandName">Valentin Avdonin</span>
         </a>
 
