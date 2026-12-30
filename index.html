@@ -1,103 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Valentin Avdonin — DevOps &amp; SRE Engineer</title>
-  <meta name="description" content="Valentin Avdonin — DevOps, SRE, and Platform Engineer working with AWS, Linux, Kubernetes, Helm, Terraform, Ansible, Argo CD, GitLab CI/CD, Prometheus, and Grafana." />
+  <title>Валентин Авдонин — DevOps и SRE</title>
+  <meta name="description" content="Личный сайт Валентина Авдонина: проекты по Linux, AWS, Kubernetes, Helm, Terraform, Ansible, Argo CD, CI/CD, Prometheus и Grafana." />
   <link rel="canonical" href="https://devops-1.localhost.cc/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Valentin Avdonin — DevOps &amp; SRE Engineer" />
-  <meta property="og:description" content="AWS, Terraform, Kubernetes, Helm, Argo CD, GitLab CI/CD, Prometheus &amp; Grafana reference stacks and on-call tooling." />
+  <meta property="og:title" content="Valentin Avdonin — DevOps &amp; SRE" />
+  <meta property="og:description" content="Practical infrastructure setups, CI/CD templates, observability stacks, and small on-call tools." />
   <meta property="og:url" content="https://devops-1.localhost.cc/" />
   <meta property="og:image" content="https://devops-1.localhost.cc/og-card.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Valentin Avdonin — DevOps &amp; SRE Engineer" />
-  <meta name="twitter:description" content="AWS, Terraform, Kubernetes, Helm, Argo CD, GitLab CI/CD, Prometheus &amp; Grafana reference stacks and on-call tooling." />
+  <meta name="twitter:title" content="Valentin Avdonin — DevOps &amp; SRE" />
+  <meta name="twitter:description" content="Practical infrastructure setups, CI/CD templates, observability stacks, and small on-call tools." />
   <meta name="twitter:image" content="https://devops-1.localhost.cc/og-card.svg" />
   <style>
     :root {
-      --bg: #fafaf8;
-      --bg-elev: #ffffff;
-      --surface: #f2f1ec;
-      --surface-2: #eae8e1;
-      --ink: #1c1917;
-      --muted: #57534e;
-      --faint: #78716c;
-      --line: #e2dfd7;
-      --line-strong: #cfc9bd;
-      --accent: #1d4ed8;
-      --accent-soft: rgba(29, 78, 216, 0.08);
-      --accent-ink: #ffffff;
-      --ok: #15803d;
-      --ok-soft: rgba(21, 128, 61, 0.1);
-      --term-bg: #171715;
-      --term-ink: #e8e6e0;
-      --term-muted: #9a968c;
-      --term-accent: #7aa2f7;
-      --term-green: #6ee7b7;
-      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
-      --shadow-md: 0 10px 30px rgba(28, 25, 23, 0.08);
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.22);
-      --header-bg: rgba(250, 250, 248, 0.86);
-      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      --bg: #f9f8f4;
+      --paper: #fcfbf8;
+      --surface: #f1efe8;
+      --ink: #1d1b18;
+      --muted: #555049;
+      --faint: #7c756b;
+      --line: #dfdbd0;
+      --accent: #1e4b8f;
+      --accent-hover: #14366b;
+      --code-bg: #1e1d1a;
+      --code-ink: #e9e6de;
+      --code-muted: #9b968b;
+      --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --radius: 10px;
-      --radius-sm: 6px;
-      --container: 1080px;
+      --width: 820px;
     }
 
     html[data-theme="dark"] {
-      --bg: #121210;
-      --bg-elev: #1a1a17;
-      --surface: #1f1f1b;
-      --surface-2: #282823;
-      --ink: #ecebe6;
-      --muted: #b0ada5;
-      --faint: #8c8880;
-      --line: #2c2c27;
-      --line-strong: #3d3d36;
-      --accent: #7aa2f7;
-      --accent-soft: rgba(122, 162, 247, 0.12);
-      --accent-ink: #0f172a;
-      --ok: #4ade80;
-      --ok-soft: rgba(74, 222, 128, 0.12);
-      --term-bg: #0e0e0c;
-      --term-ink: #e8e6e0;
-      --term-muted: #8a877e;
-      --term-accent: #7aa2f7;
-      --term-green: #6ee7b7;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
-      --header-bg: rgba(18, 18, 16, 0.86);
+      --bg: #151412;
+      --paper: #1b1a17;
+      --surface: #22211d;
+      --ink: #ece9e1;
+      --muted: #b2ada2;
+      --faint: #89847a;
+      --line: #2d2b26;
+      --accent: #8cb4f8;
+      --accent-hover: #b4cdfb;
+      --code-bg: #100f0d;
+      --code-ink: #ece9e1;
+      --code-muted: #8a857a;
     }
 
     @media (prefers-color-scheme: dark) {
       html:not([data-theme="light"]) {
-        --bg: #121210;
-        --bg-elev: #1a1a17;
-        --surface: #1f1f1b;
-        --surface-2: #282823;
-        --ink: #ecebe6;
-        --muted: #b0ada5;
-        --faint: #8c8880;
-        --line: #2c2c27;
-        --line-strong: #3d3d36;
-        --accent: #7aa2f7;
-        --accent-soft: rgba(122, 162, 247, 0.12);
-        --accent-ink: #0f172a;
-        --ok: #4ade80;
-        --ok-soft: rgba(74, 222, 128, 0.12);
-        --term-bg: #0e0e0c;
-        --term-ink: #e8e6e0;
-        --term-muted: #8a877e;
-        --term-accent: #7aa2f7;
-        --term-green: #6ee7b7;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-        --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
-        --header-bg: rgba(18, 18, 16, 0.86);
+        --bg: #151412;
+        --paper: #1b1a17;
+        --surface: #22211d;
+        --ink: #ece9e1;
+        --muted: #b2ada2;
+        --faint: #89847a;
+        --line: #2d2b26;
+        --accent: #8cb4f8;
+        --accent-hover: #b4cdfb;
+        --code-bg: #100f0d;
+        --code-ink: #ece9e1;
+        --code-muted: #8a857a;
       }
     }
 
@@ -109,1186 +76,736 @@
       color: var(--ink);
       font-family: var(--sans);
       font-size: 15.5px;
-      line-height: 1.62;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    a { color: inherit; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     button { font-family: inherit; }
     code {
       font-family: var(--mono);
       font-size: 0.88em;
       background: var(--surface);
-      padding: 1px 5px;
-      border-radius: 4px;
-      border: 1px solid var(--line);
+      padding: 1px 4px;
+      border-radius: 3px;
     }
 
-    .container {
-      max-width: var(--container);
+    .wrap {
+      max-width: var(--width);
       margin: 0 auto;
       padding: 0 24px;
     }
 
     /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    header.site-head {
+      padding: 26px 0 18px;
       border-bottom: 1px solid var(--line);
     }
-    .header-inner {
+    .head-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      height: 62px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      background: var(--ink);
-      color: var(--bg);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 20px;
-      font-size: 14px;
+      flex-wrap: wrap;
     }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 0.15s ease;
-    }
-    .nav-links a:hover { color: var(--ink); }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      padding: 2px;
-      background: var(--surface);
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      line-height: 1;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .lang-btn[aria-pressed="true"] {
-      background: var(--bg-elev);
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-    }
-    .lang-btn:hover { color: var(--ink); }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-elev);
-      color: var(--muted);
-      cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .icon-btn:hover {
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-    .menu-btn { display: none; }
-
-    .mobile-nav {
-      display: none;
-      border-top: 1px solid var(--line);
-      padding: 12px 0 16px;
-    }
-    .mobile-nav.open { display: block; }
-    .mobile-nav a {
-      display: block;
-      padding: 8px 0;
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 15px;
-      border-bottom: 1px solid var(--line);
-    }
-    .mobile-nav a:last-child { border-bottom: none; }
-    .mobile-nav a:hover { color: var(--ink); }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 48px;
-      border-bottom: 1px solid var(--line);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 220px;
-      gap: 44px;
-      align-items: center;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--ok-soft);
-      color: var(--ok);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
-    .hero h1 {
+    .site-name {
       font-family: var(--serif);
-      font-size: clamp(34px, 5vw, 52px);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
     }
-    .hero-role {
-      font-family: var(--mono);
+    .site-name:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .head-right {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 18px;
       font-size: 14px;
-      color: var(--accent);
-      margin: 0 0 18px;
-      font-weight: 500;
     }
-    .hero-lead {
-      font-size: 17px;
-      line-height: 1.65;
-      color: var(--muted);
-      max-width: 640px;
-      margin: 0 0 26px;
-    }
-    .hero-actions {
+    .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
+      gap: 16px;
     }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: var(--ink);
-      color: var(--bg);
-    }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-secondary {
-      background: var(--bg-elev);
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-    .btn-secondary:hover {
-      border-color: var(--ink);
-      background: var(--surface);
-    }
-    .btn-ghost {
-      background: transparent;
+    .nav a {
       color: var(--muted);
-      padding-left: 10px;
-      padding-right: 10px;
     }
-    .btn-ghost:hover { color: var(--ink); }
-
-    .avatar-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: var(--shadow-md);
-    }
-    .avatar-card img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 9px;
-      display: block;
-    }
-    .avatar-caption {
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--faint);
-      gap: 8px;
-    }
-
-    .metrics-strip {
-      margin-top: 40px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .metric-cell {
-      background: var(--bg-elev);
-      padding: 18px 20px;
-    }
-    .metric-val {
-      font-family: var(--serif);
-      font-size: 28px;
-      line-height: 1.15;
+    .nav a:hover {
       color: var(--ink);
-      margin-bottom: 4px;
     }
-    .metric-label {
+    .toggles {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--faint);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+    }
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: var(--faint);
+      cursor: pointer;
+    }
+    .text-btn:hover { color: var(--ink); }
+    .text-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Intro */
+    .intro {
+      padding: 46px 0 38px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 108px;
+      gap: 32px;
+      align-items: start;
+    }
+    .intro h1 {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4.4vw, 40px);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .intro-role {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--faint);
+      font-family: var(--mono);
+    }
+    .intro p {
+      margin: 0 0 14px;
+      max-width: 620px;
+      color: var(--ink);
+    }
+    .intro p.muted {
+      color: var(--muted);
+    }
+    .intro p:last-child { margin-bottom: 0; }
+    .avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+      margin-top: 4px;
     }
 
     /* Sections */
-    .section {
-      padding: 64px 0;
+    section.block {
+      padding: 40px 0;
       border-bottom: 1px solid var(--line);
-      scroll-margin-top: 72px;
+      scroll-margin-top: 24px;
     }
-    .section:last-of-type { border-bottom: none; }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin: 0 0 6px;
-      font-weight: 600;
-    }
-    .section h2 {
+    section.block:last-of-type { border-bottom: none; }
+    h2.sec-title {
       font-family: var(--serif);
-      font-size: clamp(26px, 3.2vw, 34px);
+      font-size: 23px;
       font-weight: 400;
-      margin: 0;
-      line-height: 1.15;
-      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+      letter-spacing: -0.01em;
     }
-    .section-sub {
+    p.sec-lead {
+      margin: 0 0 22px;
       color: var(--muted);
       font-size: 15px;
-      max-width: 620px;
-      margin: 10px 0 0;
+      max-width: 660px;
     }
 
-    /* Architecture pipeline */
-    .pipeline {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .stage-btn {
-      text-align: left;
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-    .stage-btn:hover { border-color: var(--line-strong); }
-    .stage-btn[aria-pressed="true"] {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: var(--shadow-sm);
-    }
-    .stage-num {
+    /* Lifecycle flow */
+    .flow-line {
+      background: var(--surface);
+      border-left: 2px solid var(--line);
+      padding: 14px 16px;
       font-family: var(--mono);
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .stage-title {
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 12.5px;
       color: var(--ink);
-      margin: 0 0 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+      margin: 0 0 14px;
     }
-    .stage-tools {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--faint);
-      line-height: 1.45;
-    }
-    .stage-detail {
-      margin-top: 16px;
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-    }
-    .stage-detail-text { max-width: 660px; }
-    .stage-detail h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 600;
-    }
-    .stage-detail p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-    .stage-repos {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .repo-chip {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 9px;
-      border-radius: 5px;
-      text-decoration: none;
-    }
-    .repo-chip:hover { text-decoration: underline; }
-
-    /* Projects controls */
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .filter-btn {
-      border: 1px solid var(--line);
-      background: var(--bg-elev);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-btn:hover {
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-    .filter-btn[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-    .search-wrap {
-      position: relative;
-      min-width: 220px;
-      flex: 0 1 260px;
-    }
-    .search-input {
-      width: 100%;
-      padding: 8px 12px 8px 34px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line-strong);
-      background: var(--bg-elev);
-      color: var(--ink);
-      font-size: 13.5px;
-      font-family: inherit;
-    }
-    .search-input:focus {
-      outline: 2px solid var(--accent-soft);
-      border-color: var(--accent);
-    }
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--faint);
-      pointer-events: none;
-    }
-
-    .projects-grid {
+    .flow-line a { color: var(--accent); }
+    .flow-sep { color: var(--faint); margin: 0 6px; }
+    .flow-notes {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .project-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .project-card:hover {
-      border-color: var(--line-strong);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .card-title {
-      font-family: var(--mono);
-      font-size: 14.5px;
-      font-weight: 600;
-      margin: 0;
-    }
-    .card-title a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .card-title a:hover { text-decoration: underline; }
-    .version-badge {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 2px 7px;
-      white-space: nowrap;
-    }
-    .card-desc {
-      margin: 0;
+      gap: 10px 28px;
       font-size: 14px;
       color: var(--muted);
-      line-height: 1.55;
-      flex-grow: 1;
+      margin-top: 14px;
     }
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--faint);
-      background: var(--surface);
-      border-radius: 4px;
-      padding: 2px 7px;
-    }
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-    .card-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .card-links a {
-      color: var(--faint);
-      text-decoration: none;
-    }
-    .card-links a:hover {
+    .flow-notes div strong {
       color: var(--ink);
-      text-decoration: underline;
+      font-weight: 600;
     }
-    .details-btn {
-      border: 1px solid var(--line-strong);
+
+    /* Filters + search */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 4px;
+    }
+    .filter-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      font-size: 13.5px;
+    }
+    .filter-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      color: var(--faint);
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .filter-btn:hover { color: var(--ink); }
+    .filter-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .filter-count {
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .search-box {
+      border: none;
+      border-bottom: 1px solid var(--line);
       background: transparent;
       color: var(--ink);
       font-family: var(--mono);
-      font-size: 11.5px;
-      padding: 4px 10px;
-      border-radius: 5px;
-      cursor: pointer;
+      font-size: 13px;
+      padding: 4px 2px;
+      width: 190px;
     }
-    .details-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 36px 20px;
-      background: var(--bg-elev);
-      border: 1px dashed var(--line-strong);
-      border-radius: var(--radius);
-      color: var(--muted);
+    .search-box::placeholder { color: var(--faint); }
+    .search-box:focus {
+      outline: none;
+      border-bottom-color: var(--ink);
     }
 
-    /* Engineering Approach */
-    .pillars-grid {
+    /* Repo list (editorial ledger) */
+    .repo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .repo-item {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 8px 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .repo-item:last-child { border-bottom: none; }
+    .repo-item.highlight {
+      background: var(--surface);
+      margin: 0 -10px;
+      padding: 18px 10px;
+    }
+    .repo-head {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .repo-sub {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--faint);
+    }
+    .repo-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.58;
+    }
+    .repo-actions {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--faint);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .repo-actions a { color: var(--faint); }
+    .repo-actions a:hover { color: var(--ink); }
+    .repo-actions button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .repo-actions button:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .empty-row {
+      padding: 28px 0;
+      color: var(--faint);
+      font-size: 14.5px;
+    }
+
+    /* Notes / principles */
+    .notes-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 24px 36px;
     }
-    .pillar-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
+    .note-item {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
     }
-    .pillar-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      margin-bottom: 14px;
-    }
-    .pillar-card h3 {
-      margin: 0 0 8px;
-      font-size: 16.5px;
+    .note-item h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
       font-weight: 600;
+      color: var(--ink);
     }
-    .pillar-card p {
+    .note-item p {
       margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    /* CLI block */
+    .cli-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .cli-tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .cli-tab {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--faint);
+      cursor: pointer;
+    }
+    .cli-tab:hover { color: var(--ink); }
+    .cli-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .cli-caption {
+      margin: 0 0 10px;
       font-size: 14px;
       color: var(--muted);
+    }
+    .code-box {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 4px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+      white-space: pre;
+    }
+
+    /* Stack dl */
+    dl.stack-dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 12px 24px;
+      font-size: 14.5px;
+    }
+    dl.stack-dl dt {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--faint);
+      padding-top: 2px;
+    }
+    dl.stack-dl dd {
+      margin: 0;
+      color: var(--ink);
       line-height: 1.6;
     }
 
-    /* Terminal CLI showcase */
-    .terminal-card {
-      background: var(--term-bg);
-      color: var(--term-ink);
-      border-radius: 12px;
-      border: 1px solid var(--line-strong);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-    .terminal-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .snippet-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .snippet-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--term-muted);
-      font-family: var(--mono);
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .snippet-tab:hover { color: var(--term-ink); }
-    .snippet-tab[aria-pressed="true"] {
-      background: rgba(122, 162, 247, 0.14);
-      border-color: rgba(122, 162, 247, 0.35);
-      color: var(--term-accent);
-    }
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--term-ink);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
-    .terminal-body {
-      padding: 18px 20px;
-      overflow-x: auto;
-    }
-    .terminal-meta {
-      font-size: 13px;
-      color: var(--term-muted);
-      margin: 0 0 12px;
-    }
-    .terminal-meta a {
-      color: var(--term-accent);
-      text-decoration: none;
-    }
-    .terminal-meta a:hover { text-decoration: underline; }
-    .terminal-pre {
-      margin: 0;
-      font-family: var(--mono);
-      font-size: 13px;
-      line-height: 1.65;
-      white-space: pre;
-      color: var(--term-ink);
-    }
-
-    /* Stack grid */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .stack-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-    }
-    .stack-card h3 {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--faint);
-      margin: 0 0 12px;
-    }
-    .stack-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .stack-chip {
-      font-size: 13px;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 3px 9px;
-    }
-
     /* Contact */
-    .contact-grid {
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .contact-list li {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 8px 24px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      align-items: baseline;
     }
-    .contact-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .contact-label {
+    .contact-list li:last-child { border-bottom: none; }
+    .c-label {
       font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
+      font-size: 12.5px;
       color: var(--faint);
     }
-    .contact-val {
-      font-size: 14.5px;
-      font-weight: 500;
-      word-break: break-word;
+    .c-val {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
     }
-    .contact-val a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .contact-val a:hover { text-decoration: underline; }
-    .mini-copy {
-      align-self: flex-start;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--muted);
+    .copy-inline {
+      background: none;
+      border: none;
+      padding: 0;
       font-family: var(--mono);
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 5px;
+      font-size: 11.5px;
+      color: var(--faint);
       cursor: pointer;
     }
-    .mini-copy:hover { color: var(--ink); border-color: var(--ink); }
+    .copy-inline:hover { color: var(--ink); text-decoration: underline; }
 
     /* Footer */
-    footer {
+    footer.site-foot {
       border-top: 1px solid var(--line);
-      padding: 28px 0 40px;
-      font-size: 13.5px;
+      padding: 24px 0 44px;
+      font-size: 13px;
       color: var(--faint);
     }
-    .footer-inner {
+    .foot-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 14px;
+      align-items: baseline;
+      gap: 12px 20px;
     }
-    .footer-links {
+    .foot-links {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      align-items: center;
+      align-items: baseline;
     }
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .foot-links a { color: var(--muted); }
 
     /* Modal */
-    .modal-backdrop {
+    .backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.56);
+      background: rgba(15, 14, 12, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      z-index: 100;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
+    .backdrop.open { display: flex; }
+    .sheet {
       width: 100%;
-      max-width: 640px;
-      max-height: 88vh;
+      max-width: 600px;
+      max-height: 86vh;
       overflow-y: auto;
-      background: var(--bg-elev);
-      border: 1px solid var(--line-strong);
-      border-radius: 14px;
-      padding: 26px;
-      box-shadow: var(--shadow-lg);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 26px 28px;
     }
-    .modal-head {
+    .sheet-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: baseline;
       gap: 16px;
+      margin-bottom: 10px;
+    }
+    .sheet h3 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 18px;
+    }
+    .sheet-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--faint);
       margin-bottom: 14px;
     }
-    .modal h3 {
-      font-family: var(--mono);
-      font-size: 20px;
-      margin: 0 0 4px;
-    }
-    .modal-sub {
-      font-size: 13px;
-      color: var(--faint);
-      font-family: var(--mono);
-    }
-    .modal p {
+    .sheet p {
+      margin: 0 0 16px;
       font-size: 14.5px;
       color: var(--muted);
-      margin: 0 0 16px;
     }
-    .modal h4 {
+    .sheet h4 {
+      margin: 18px 0 8px;
       font-family: var(--mono);
       font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       color: var(--faint);
-      margin: 18px 0 8px;
     }
-    .modal ul {
+    .sheet ul {
       margin: 0;
       padding-left: 18px;
-      color: var(--ink);
       font-size: 14px;
+      color: var(--ink);
     }
-    .modal li { margin-bottom: 6px; }
-    .modal-actions {
+    .sheet li { margin-bottom: 5px; }
+    .sheet-links {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 12.5px;
     }
+    .close-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--faint);
+      cursor: pointer;
+    }
+    .close-btn:hover { color: var(--ink); }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 120;
+      bottom: 20px;
+      right: 20px;
       background: var(--ink);
       color: var(--bg);
       font-family: var(--mono);
-      font-size: 12.5px;
-      padding: 9px 14px;
-      border-radius: 7px;
-      box-shadow: var(--shadow-md);
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 3px;
       opacity: 0;
-      transform: translateY(8px);
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition: opacity 0.15s ease;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; }
 
-    /* Responsive */
-    @media (max-width: 960px) {
-      .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 780px) {
-      .nav-links { display: none; }
-      .menu-btn { display: inline-flex; }
-      .hero { padding: 40px 0 36px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-      .avatar-card { max-width: 170px; order: -1; }
-      .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .projects-grid { grid-template-columns: 1fr; }
-      .pillars-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 520px) {
-      .container { padding: 0 16px; }
-      .pipeline { grid-template-columns: 1fr; }
-      .stack-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .brand-name { display: none; }
-      .section { padding: 48px 0; }
+    @media (max-width: 680px) {
+      .wrap { padding: 0 18px; }
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 32px 0 28px;
+      }
+      .avatar {
+        order: -1;
+        width: 82px;
+        height: 82px;
+      }
+      .toggles {
+        padding-left: 0;
+        border-left: none;
+      }
+      .flow-notes,
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+      .repo-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      dl.stack-dl,
+      .contact-list li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      dl.stack-dl dt { margin-top: 8px; }
+      dl.stack-dl dt:first-child { margin-top: 0; }
+      .search-box { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <div class="header-inner">
-        <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true">VA</span>
-          <span class="brand-name" data-i18n="brandName">Valentin Avdonin</span>
-        </a>
-
-        <nav class="nav-links" aria-label="Primary">
-          <a href="#architecture" data-i18n="navArch">Architecture</a>
-          <a href="#projects" data-i18n="navProjects">Projects</a>
-          <a href="#approach" data-i18n="navApproach">Approach</a>
-          <a href="#tooling" data-i18n="navTooling">CLI</a>
-          <a href="#stack" data-i18n="navStack">Stack</a>
-          <a href="#contact" data-i18n="navContact">Contact</a>
-        </nav>
-
-        <div class="header-controls">
-          <div class="lang-switch" role="group" aria-label="Language">
-            <button class="lang-btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
-            <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+  <header class="site-head" id="top">
+    <div class="wrap">
+      <div class="head-row">
+        <a class="site-name" href="#top" data-i18n="siteName">Валентин Авдонин</a>
+        <div class="head-right">
+          <nav class="nav" aria-label="Primary">
+            <a href="#flow" data-i18n="navFlow">Как связано</a>
+            <a href="#projects" data-i18n="navProjects">Проекты</a>
+            <a href="#notes" data-i18n="navNotes">Привычки</a>
+            <a href="#cli" data-i18n="navCli">Команды</a>
+            <a href="#stack" data-i18n="navStack">Стек</a>
+            <a href="#contact" data-i18n="navContact">Контакты</a>
+          </nav>
+          <div class="toggles">
+            <button class="text-btn lang-btn" type="button" data-lang="ru" aria-pressed="true">RU</button>
+            <span aria-hidden="true">/</span>
+            <button class="text-btn lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+            <span aria-hidden="true">·</span>
+            <button class="text-btn" id="themeToggle" type="button">тёмная</button>
           </div>
-          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Theme">
-            <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-          </button>
-          <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6"/>
-              <line x1="3" y1="12" x2="21" y2="12"/>
-              <line x1="3" y1="18" x2="21" y2="18"/>
-            </svg>
-          </button>
         </div>
       </div>
-
-      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
-        <a href="#architecture" data-i18n="navArch">Architecture</a>
-        <a href="#projects" data-i18n="navProjects">Projects</a>
-        <a href="#approach" data-i18n="navApproach">Approach</a>
-        <a href="#tooling" data-i18n="navTooling">CLI</a>
-        <a href="#stack" data-i18n="navStack">Stack</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
-      </nav>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span data-i18n="heroStatus">Open to DevOps / SRE / Platform work</span>
-            </div>
-            <h1 data-i18n="heroName">Valentin Avdonin</h1>
-            <p class="hero-role" data-i18n="heroRole">DevOps · SRE · Platform Engineer</p>
-            <p class="hero-lead" data-i18n="heroLead">
-              I build and operate reliable Linux, AWS, and Kubernetes infrastructure: reproducible Terraform modules,
-              hardened CI/CD pipelines, GitOps promotion flows, Prometheus/Loki observability, and minimal on-call tools.
-              Every public repository below is MIT-licensed and validated in GitHub Actions.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects" data-i18n="ctaProjects">Explore projects</a>
-              <a class="btn btn-secondary" href="#contact" data-i18n="ctaContact">Get in touch</a>
-              <a class="btn btn-ghost" href="https://github.com/qwertqaze102-prog" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/>
-                </svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-
-          <aside class="avatar-card">
-            <img src="https://avatars.githubusercontent.com/u/291461895?v=4" alt="Valentin Avdonin" width="220" height="220" />
-            <div class="avatar-caption">
-              <span>@qwertqaze102-prog</span>
-              <span>MIT</span>
-            </div>
-          </aside>
-        </div>
-
-        <div class="metrics-strip" id="metricsStrip">
-          <div class="metric-cell">
-            <div class="metric-val">13</div>
-            <div class="metric-label" data-i18n="m1Label">Engineering repos</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">100%</div>
-            <div class="metric-label" data-i18n="m2Label">MIT &amp; CI-checked</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">3</div>
-            <div class="metric-label" data-i18n="m3Label">CI/CD engines</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">dev → prod</div>
-            <div class="metric-label" data-i18n="m4Label">GitOps lifecycle</div>
-          </div>
-        </div>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1 data-i18n="heroName">Валентин Авдонин</h1>
+        <p class="intro-role" data-i18n="heroRole">DevOps, SRE и платформенная инженерия</p>
+        <p data-i18n="heroP1">
+          Занимаюсь Linux-серверами, AWS, Kubernetes, CI/CD и мониторингом. Люблю, когда инфраструктура поднимается из кода без ручной магии, выкатка предсказуема, а алерты будят только когда правда что-то горит.
+        </p>
+        <p class="muted" id="heroP2"></p>
       </div>
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/291461895?v=4" alt="Валентин Авдонин" width="108" height="108" />
     </section>
 
-    <section class="section" id="architecture">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow" data-i18n="archEyebrow">End-to-end delivery</p>
-            <h2 data-i18n="archTitle">Platform lifecycle &amp; architecture</h2>
-            <p class="section-sub" data-i18n="archSub">
-              Five connected stages showing how repositories fit together from base infrastructure provisioning to SLO alerting and incident diagnostics. Click any stage to inspect its scope and related projects.
-            </p>
-          </div>
-        </div>
-
-        <div class="pipeline" id="pipelineStages" role="group" aria-label="Lifecycle stages"></div>
-        <div class="stage-detail" id="stageDetail"></div>
+    <section class="block" id="flow">
+      <h2 class="sec-title" data-i18n="flowTitle">Как устроена вся связка</h2>
+      <p class="sec-lead" data-i18n="flowLead">
+        Пять основных репозиториев складываются в обычный путь сервиса: от поднятия серверов и сети до алертов и разбора сбоев. Нажми на название, чтобы перейти к карточке ниже.
+      </p>
+      <div class="flow-line" aria-label="Repository flow">
+        <a href="#repo-infra-control-plane" data-jump="infra-control-plane">infra-control-plane</a>
+        <span class="flow-sep">→</span>
+        <a href="#repo-pipeline-platform" data-jump="pipeline-platform">pipeline-platform</a>
+        <span class="flow-sep">→</span>
+        <a href="#repo-platform-gitops" data-jump="platform-gitops">platform-gitops</a>
+        <span class="flow-sep">→</span>
+        <a href="#repo-opsforge" data-jump="opsforge">opsforge</a>
+        <span class="flow-sep">→</span>
+        <a href="#repo-observability-suite" data-jump="observability-suite">observability-suite</a>
       </div>
+      <div class="flow-notes" id="flowNotes"></div>
     </section>
 
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow" data-i18n="projEyebrow">Open-source catalog</p>
-            <h2 data-i18n="projTitle">Repositories &amp; reference stacks</h2>
-            <p class="section-sub" data-i18n="projSub">
-              Filter by domain or search by tool name. Open any card for architecture notes, CI validation checks, and direct release links.
-            </p>
-          </div>
-        </div>
+    <section class="block" id="projects">
+      <h2 class="sec-title" data-i18n="projTitle">Проекты и заготовки</h2>
+      <p class="sec-lead" data-i18n="projLead">
+        13 публичных репозиториев — платформенные шаблоны, инфраструктура, CI-проверки и небольшие утилиты для дежурств. Всё под MIT, прогоняется через GitHub Actions.
+      </p>
 
-        <div class="controls-bar">
-          <div class="filters" id="filterBar" role="group" aria-label="Project categories"></div>
-          <div class="search-wrap">
-            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"/>
-              <line x1="20" y1="20" x2="16.2" y2="16.2"/>
-            </svg>
-            <input class="search-input" id="searchInput" type="search" placeholder="Search repos, tools..." aria-label="Search projects" />
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid"></div>
+      <div class="filter-row">
+        <div class="filter-links" id="filterBar" role="group" aria-label="Categories"></div>
+        <input class="search-box" id="searchInput" type="search" placeholder="найти по имени или стеку..." aria-label="Search repositories" />
       </div>
+
+      <ul class="repo-list" id="projectsList"></ul>
     </section>
 
-    <section class="section" id="approach">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow" data-i18n="appEyebrow">Engineering principles</p>
-            <h2 data-i18n="appTitle">How systems are designed here</h2>
-            <p class="section-sub" data-i18n="appSub">
-              Boring, reproducible defaults first — explicit verification in CI and clean rollback paths in production.
-            </p>
-          </div>
-        </div>
-        <div class="pillars-grid" id="pillarsGrid"></div>
-      </div>
+    <section class="block" id="notes">
+      <h2 class="sec-title" data-i18n="notesTitle">Чего я обычно придерживаюсь</h2>
+      <p class="sec-lead" data-i18n="notesLead">
+        Короткий список вещей, которые экономят больше всего времени на проде и в три часа ночи.
+      </p>
+      <div class="notes-grid" id="notesGrid"></div>
     </section>
 
-    <section class="section" id="tooling">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow" data-i18n="cliEyebrow">Hands-on previews</p>
-            <h2 data-i18n="cliTitle">CLI &amp; operations snippets</h2>
-            <p class="section-sub" data-i18n="cliSub">
-              Real commands taken directly from the repository READMEs — copy and inspect them locally.
-            </p>
-          </div>
-        </div>
-
-        <div class="terminal-card">
-          <div class="terminal-top">
-            <div class="snippet-tabs" id="snippetTabs" role="group" aria-label="CLI snippets"></div>
-            <button class="copy-btn" id="copySnippetBtn" type="button" data-i18n="btnCopy">Copy</button>
-          </div>
-          <div class="terminal-body">
-            <p class="terminal-meta" id="snippetMeta"></p>
-            <pre class="terminal-pre" id="snippetCode"></pre>
-          </div>
-        </div>
+    <section class="block" id="cli">
+      <h2 class="sec-title" data-i18n="cliTitle">Примеры команд</h2>
+      <p class="sec-lead" data-i18n="cliLead">
+        Настоящие вызовы из README репозиториев — можно забрать и погонять у себя.
+      </p>
+      <div class="cli-tabs">
+        <div class="cli-tab-list" id="cliTabs" role="group" aria-label="Commands"></div>
+        <button class="text-btn" id="copyCliBtn" type="button" data-i18n="copyBtn">скопировать</button>
       </div>
+      <p class="cli-caption" id="cliCaption"></p>
+      <pre class="code-box" id="cliCode"></pre>
     </section>
 
-    <section class="section" id="stack">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow" data-i18n="stackEyebrow">Tooling matrix</p>
-            <h2 data-i18n="stackTitle">Technology stack</h2>
-            <p class="section-sub" data-i18n="stackSub">
-              Core tools used across infrastructure, containers, CI validation, observability, and automation.
-            </p>
-          </div>
-        </div>
-        <div class="stack-grid" id="stackGrid"></div>
-      </div>
+    <section class="block" id="stack">
+      <h2 class="sec-title" data-i18n="stackTitle">Чем пользуюсь</h2>
+      <dl class="stack-dl" id="stackDl"></dl>
     </section>
 
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow" data-i18n="contactEyebrow">Direct channels</p>
-            <h2 data-i18n="contactTitle">Contact &amp; links</h2>
-            <p class="section-sub" data-i18n="contactSub">
-              Reach out for DevOps / SRE / Platform Engineering roles, Kubernetes and CI/CD setup, or infrastructure audits.
-            </p>
-          </div>
-        </div>
-        <div class="contact-grid" id="contactGrid"></div>
-      </div>
+    <section class="block" id="contact">
+      <h2 class="sec-title" data-i18n="contactTitle">Связаться</h2>
+      <p class="sec-lead" data-i18n="contactLead">
+        Если нужна помощь с Kubernetes, CI/CD, мониторингом или есть позиция DevOps / SRE — быстрее всего отвечаю в Telegram.
+      </p>
+      <ul class="contact-list" id="contactList"></ul>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <span data-i18n="footerCopy">© 2026 Valentin Avdonin · MIT-licensed portfolio</span>
-        <div class="footer-links">
-          <a href="https://github.com/qwertqaze102-prog" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/qwertqaze102-prog/devops-portfolio-hub" target="_blank" rel="noopener noreferrer" data-i18n="footerIndex">Repository index</a>
-          <a href="https://github.com/qwertqaze102-prog/.github/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footerSecurity">Security</a>
-          <a href="https://t.me/valentin_06" target="_blank" rel="noopener noreferrer">Telegram</a>
-          <div class="lang-switch" role="group" aria-label="Footer language">
-            <button class="lang-btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
-            <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
-          </div>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-row">
+        <span data-i18n="footCopy">Валентин Авдонин · 2026</span>
+        <div class="foot-links">
+          <a href="https://github.com/qwertqaze102-prog" target="_blank" rel="noopener noreferrer">github</a>
+          <a href="https://github.com/qwertqaze102-prog/devops-portfolio-hub" target="_blank" rel="noopener noreferrer" data-i18n="footIndex">индекс репо</a>
+          <a href="https://github.com/qwertqaze102-prog/.github/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">security</a>
+          <a href="https://t.me/valentin_06" target="_blank" rel="noopener noreferrer">telegram</a>
+          <span>
+            <button class="text-btn lang-btn" type="button" data-lang="ru" aria-pressed="true">RU</button>
+            /
+            <button class="text-btn lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+          </span>
         </div>
       </div>
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal" id="modalBox">
-      <div class="modal-head">
-        <div>
-          <h3 id="modalTitle"></h3>
-          <div class="modal-sub" id="modalSub"></div>
-        </div>
-        <button class="icon-btn" id="modalClose" type="button" aria-label="Close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
+  <div class="backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheet">
+      <div class="sheet-top">
+        <h3 id="modalTitle"></h3>
+        <button class="close-btn" id="modalClose" type="button" data-i18n="closeBtn">закрыть [esc]</button>
       </div>
+      <div class="sheet-meta" id="modalMeta"></div>
       <p id="modalDesc"></p>
-      <h4 id="modalHighlightsLabel"></h4>
-      <ul id="modalHighlights"></ul>
-      <h4 id="modalChecksLabel"></h4>
-      <ul id="modalChecks"></ul>
-      <div class="modal-actions" id="modalActions"></div>
+      <h4 id="modalHLTitle"></h4>
+      <ul id="modalHL"></ul>
+      <h4 id="modalCITitle"></h4>
+      <ul id="modalCI"></ul>
+      <div class="sheet-links" id="modalLinks"></div>
     </div>
   </div>
 
@@ -1297,202 +814,130 @@
   <script>
     (function () {
       const UI = {
-        en: {
-          pageTitle: "Valentin Avdonin — DevOps & SRE Engineer",
-          pageDesc: "Valentin Avdonin — DevOps, SRE, and Platform Engineer working with AWS, Linux, Kubernetes, Helm, Terraform, Ansible, Argo CD, GitLab CI/CD, Prometheus, and Grafana.",
-          brandName: "Valentin Avdonin",
-          navArch: "Architecture",
-          navProjects: "Projects",
-          navApproach: "Approach",
-          navTooling: "CLI",
-          navStack: "Stack",
-          navContact: "Contact",
-          heroStatus: "Open to DevOps / SRE / Platform work",
-          heroName: "Valentin Avdonin",
-          heroRole: "DevOps · SRE · Platform Engineer",
-          heroLead: "I build and operate reliable Linux, AWS, and Kubernetes infrastructure: reproducible Terraform modules, hardened CI/CD pipelines, GitOps promotion flows, Prometheus/Loki observability, and minimal on-call tools. Every public repository below is MIT-licensed and validated in GitHub Actions.",
-          ctaProjects: "Explore projects",
-          ctaContact: "Get in touch",
-          m1Label: "Engineering repos",
-          m2Label: "MIT & CI-checked",
-          m3Label: "CI/CD engines",
-          m4Label: "GitOps lifecycle",
-          archEyebrow: "End-to-end delivery",
-          archTitle: "Platform lifecycle & architecture",
-          archSub: "Five connected stages showing how repositories fit together from base infrastructure provisioning to SLO alerting and incident diagnostics. Click any stage to inspect its scope and related projects.",
-          filterStageBtn: "Filter these repos",
-          projEyebrow: "Open-source catalog",
-          projTitle: "Repositories & reference stacks",
-          projSub: "Filter by domain or search by tool name. Open any card for architecture notes, CI validation checks, and direct release links.",
-          searchPlaceholder: "Search repos, tools...",
-          noResults: "No repositories match your current filter and search.",
-          detailsBtn: "Details",
-          repoLink: "Repo",
-          releaseLink: "Release",
-          ciLink: "CI",
-          ruReadmeLink: "README RU",
-          roadmapLink: "Roadmap",
-          appEyebrow: "Engineering principles",
-          appTitle: "How systems are designed here",
-          appSub: "Boring, reproducible defaults first — explicit verification in CI and clean rollback paths in production.",
-          cliEyebrow: "Hands-on previews",
-          cliTitle: "CLI & operations snippets",
-          cliSub: "Real commands taken directly from the repository READMEs — copy and inspect them locally.",
-          btnCopy: "Copy",
-          copiedToast: "Copied to clipboard",
-          copyFailedToast: "Copy failed — select manually",
-          stackEyebrow: "Tooling matrix",
-          stackTitle: "Technology stack",
-          stackSub: "Core tools used across infrastructure, containers, CI validation, observability, and automation.",
-          contactEyebrow: "Direct channels",
-          contactTitle: "Contact & links",
-          contactSub: "Reach out for DevOps / SRE / Platform Engineering roles, Kubernetes and CI/CD setup, or infrastructure audits.",
-          footerCopy: "© 2026 Valentin Avdonin · MIT-licensed portfolio",
-          footerIndex: "Repository index",
-          footerSecurity: "Security",
-          modalHighlights: "Key components",
-          modalChecks: "CI & verification",
-          openRepo: "Open repository",
-          openRelease: "Release notes",
-          openCI: "GitHub Actions",
-          openRuReadme: "Russian README",
-          sourceLabel: "Source repository",
-          catAll: "All",
-          catPlatform: "Platform & Cloud",
-          catK8s: "Kubernetes & GitOps",
-          catCICD: "CI/CD & Security",
-          catObs: "Observability & SRE",
-          catTools: "On-call Tooling"
-        },
         ru: {
-          pageTitle: "Валентин Авдонин — DevOps & SRE инженер",
-          pageDesc: "Валентин Авдонин — DevOps, SRE и Platform-инженер: AWS, Linux, Kubernetes, Helm, Terraform, Ansible, Argo CD, GitLab CI/CD, Prometheus и Grafana.",
-          brandName: "Валентин Авдонин",
-          navArch: "Архитектура",
+          pageTitle: "Валентин Авдонин — DevOps и SRE",
+          pageDesc: "Личный сайт Валентина Авдонина: проекты по Linux, AWS, Kubernetes, Helm, Terraform, Ansible, Argo CD, CI/CD, Prometheus и Grafana.",
+          siteName: "Валентин Авдонин",
+          navFlow: "Как связано",
           navProjects: "Проекты",
-          navApproach: "Подход",
-          navTooling: "CLI",
+          navNotes: "Привычки",
+          navCli: "Команды",
           navStack: "Стек",
           navContact: "Контакты",
-          heroStatus: "Открыт к задачам DevOps / SRE / Platform",
+          themeDark: "тёмная",
+          themeLight: "светлая",
           heroName: "Валентин Авдонин",
-          heroRole: "DevOps · SRE · Platform Engineer",
-          heroLead: "Проектирую и сопровождаю надёжную инфраструктуру на Linux, AWS и Kubernetes: воспроизводимые модули Terraform, защищённые CI/CD-пайплайны, GitOps-доставку, наблюдаемость на Prometheus/Loki и лёгкие инструменты для дежурств. Все публичные репозитории ниже распространяются по лицензии MIT и проверяются в GitHub Actions.",
-          ctaProjects: "Смотреть проекты",
-          ctaContact: "Связаться",
-          m1Label: "Инженерных репо",
-          m2Label: "MIT и проверки в CI",
-          m3Label: "CI/CD движка",
-          m4Label: "Цикл GitOps",
-          archEyebrow: "Сквозная доставка",
-          archTitle: "Жизненный цикл платформы и архитектура",
-          archSub: "Пять связанных этапов: от поднятия базовой инфраструктуры до SLO-алертов и разбора инцидентов. Нажми на любой этап, чтобы посмотреть состав и связанные репозитории.",
-          filterStageBtn: "Показать эти репо",
-          projEyebrow: "Каталог open-source",
-          projTitle: "Репозитории и эталонные стеки",
-          projSub: "Фильтрация по направлениям и поиск по названию инструмента. Нажми «Подробнее» на любой карточке, чтобы увидеть состав, проверки CI и ссылки на релизы.",
-          searchPlaceholder: "Поиск по репо и технологиям...",
-          noResults: "По текущему фильтру и запросу репозитории не найдены.",
-          detailsBtn: "Подробнее",
-          repoLink: "Репо",
-          releaseLink: "Релиз",
-          ciLink: "CI",
-          ruReadmeLink: "README RU",
-          roadmapLink: "План",
-          appEyebrow: "Инженерные принципы",
-          appTitle: "Как здесь строятся системы",
-          appSub: "Ставка на простые, воспроизводимые настройки, явную проверку в CI и понятный откат в продакшене.",
-          cliEyebrow: "Практические примеры",
-          cliTitle: "Команды и CLI-утилиты",
-          cliSub: "Реальные команды из README репозиториев — можно скопировать и проверить локально.",
-          btnCopy: "Копировать",
-          copiedToast: "Скопировано в буфер",
-          copyFailedToast: "Не удалось скопировать",
-          stackEyebrow: "Матрица технологий",
-          stackTitle: "Технологический стек",
-          stackSub: "Основные инструменты для инфраструктуры, контейнеров, валидации CI, наблюдаемости и автоматизации.",
-          contactEyebrow: "Прямая связь",
-          contactTitle: "Контакты и ссылки",
-          contactSub: "Пишите по позициям DevOps / SRE / Platform Engineer, настройке Kubernetes и CI/CD, а также аудиту инфраструктуры.",
-          footerCopy: "© 2026 Валентин Авдонин · Портфолио под лицензией MIT",
-          footerIndex: "Индекс репозиториев",
-          footerSecurity: "Безопасность",
-          modalHighlights: "Ключевые компоненты",
-          modalChecks: "Проверки и CI",
-          openRepo: "Открыть репозиторий",
-          openRelease: "Релиз",
-          openCI: "GitHub Actions",
-          openRuReadme: "README на русском",
-          sourceLabel: "Исходный репозиторий",
+          heroRole: "DevOps, SRE и платформенная инженерия",
+          heroP1: "Занимаюсь Linux-серверами, AWS, Kubernetes, CI/CD и мониторингом. Люблю, когда инфраструктура поднимается из кода без ручной магии, выкатка предсказуема, а алерты будят только когда правда что-то горит.",
+          flowTitle: "Как устроена вся связка",
+          flowLead: "Пять основных репозиториев складываются в обычный путь сервиса: от поднятия серверов и сети до алертов и разбора сбоев. Нажми на название, чтобы перейти к карточке ниже.",
+          projTitle: "Проекты и заготовки",
+          projLead: "13 публичных репозиториев — платформенные шаблоны, инфраструктура, CI-проверки и небольшие утилиты для дежурств. Всё под MIT, прогоняется через GitHub Actions.",
+          searchPlaceholder: "найти по имени или стеку...",
+          noResults: "Ничего не нашлось под этот фильтр или запрос.",
+          detailsBtn: "подробнее",
+          releaseLink: "релиз",
+          ciLink: "ci",
+          ruReadme: "readme ru",
+          roadmapLink: "план",
+          notesTitle: "Чего я обычно придерживаюсь",
+          notesLead: "Короткий список вещей, которые экономят больше всего времени на проде и в три часа ночи.",
+          cliTitle: "Примеры команд",
+          cliLead: "Настоящие вызовы из README репозиториев — можно забрать и погонять у себя.",
+          copyBtn: "скопировать",
+          copied: "скопировано",
+          copyFail: "не скопировалось",
+          stackTitle: "Чем пользуюсь",
+          contactTitle: "Связаться",
+          contactLead: "Если нужна помощь с Kubernetes, CI/CD, мониторингом или есть позиция DevOps / SRE — быстрее всего отвечаю в Telegram.",
+          footCopy: "Валентин Авдонин · 2026",
+          footIndex: "индекс репо",
+          closeBtn: "закрыть [esc]",
+          modalHL: "Что внутри",
+          modalCI: "Что проверяется в CI",
+          openRepo: "репозиторий",
+          openRelease: "релиз",
+          openCI: "actions",
+          openRu: "README на русском",
+          srcRepo: "из репо",
           catAll: "Все",
           catPlatform: "Платформа и облако",
           catK8s: "Kubernetes и GitOps",
-          catCICD: "CI/CD и безопасность",
-          catObs: "Observability и SRE",
-          catTools: "On-call утилиты"
+          catCICD: "CI и безопасность",
+          catObs: "Мониторинг и SRE",
+          catTools: "Утилиты"
+        },
+        en: {
+          pageTitle: "Valentin Avdonin — DevOps & SRE",
+          pageDesc: "Personal site of Valentin Avdonin: projects covering Linux, AWS, Kubernetes, Helm, Terraform, Ansible, Argo CD, CI/CD, Prometheus, and Grafana.",
+          siteName: "Valentin Avdonin",
+          navFlow: "Workflow",
+          navProjects: "Projects",
+          navNotes: "Habits",
+          navCli: "Commands",
+          navStack: "Stack",
+          navContact: "Contact",
+          themeDark: "dark",
+          themeLight: "light",
+          heroName: "Valentin Avdonin",
+          heroRole: "DevOps, SRE & Platform Engineering",
+          heroP1: "I work with Linux servers, AWS, Kubernetes, CI/CD, and monitoring. I prefer infrastructure built from code with no manual mystery, predictable deploys, and alerts that only wake you up when something actually breaks.",
+          flowTitle: "How the pieces connect",
+          flowLead: "Five core repositories follow the usual path of a service: from servers and networking to alerts and incident review. Click any name to jump to its entry below.",
+          projTitle: "Projects & reference setups",
+          projLead: "13 public repositories — platform templates, infrastructure code, CI checks, and small on-call utilities. Everything is MIT-licensed and checked in GitHub Actions.",
+          searchPlaceholder: "filter by name or tool...",
+          noResults: "Nothing matches that filter or search.",
+          detailsBtn: "details",
+          releaseLink: "release",
+          ciLink: "ci",
+          ruReadme: "readme ru",
+          roadmapLink: "roadmap",
+          notesTitle: "Things I try to stick to",
+          notesLead: "A short list of habits that save the most time in production and at 3 AM.",
+          cliTitle: "Example commands",
+          cliLead: "Real invocations pulled straight from the repository READMEs.",
+          copyBtn: "copy",
+          copied: "copied",
+          copyFail: "copy failed",
+          stackTitle: "Tools I use",
+          contactTitle: "Contact",
+          contactLead: "For DevOps / SRE roles, Kubernetes or CI/CD work, or just a technical question — Telegram is the fastest way to reach me.",
+          footCopy: "Valentin Avdonin · 2026",
+          footIndex: "repo index",
+          closeBtn: "close [esc]",
+          modalHL: "What is inside",
+          modalCI: "Checked in CI",
+          openRepo: "repository",
+          openRelease: "release",
+          openCI: "actions",
+          openRu: "Russian README",
+          srcRepo: "from",
+          catAll: "All",
+          catPlatform: "Platform & cloud",
+          catK8s: "Kubernetes & GitOps",
+          catCICD: "CI & security",
+          catObs: "Observability & SRE",
+          catTools: "On-call tools"
         }
       };
 
-      const STAGES = [
+      const FLOW_NOTES = [
         {
-          id: "provision",
-          num: "01",
-          filter: "platform",
-          title: { en: "Provision", ru: "Инфраструктура" },
-          tools: "Terraform · Ansible · AWS",
-          desc: {
-            en: "VPC networking, EKS clusters, Multi-AZ PostgreSQL, remote S3+DynamoDB state, keyless OIDC, and Ansible hardening roles.",
-            ru: "Сеть VPC, кластеры EKS, Multi-AZ PostgreSQL, удалённый state в S3+DynamoDB, keyless OIDC и роли Ansible для харденинга."
-          },
-          repos: ["aws-platform-infra", "infra-control-plane"]
+          ru: "<strong>База:</strong> <code>infra-control-plane</code> и <code>aws-platform-infra</code> поднимают сеть, хосты, EKS, RDS и базовый харденинг.",
+          en: "<strong>Base:</strong> <code>infra-control-plane</code> and <code>aws-platform-infra</code> handle networks, hosts, EKS, RDS, and baseline hardening."
         },
         {
-          id: "build",
-          num: "02",
-          filter: "cicd",
-          title: { en: "Build & Scan", ru: "Сборка и сканирование" },
-          tools: "GHA · GitLab · Trivy · cosign",
-          desc: {
-            en: "Reusable CI/CD pipelines across three engines, Gitleaks secret scanning, Hadolint checks, non-root verification, and keyless cosign signatures.",
-            ru: "Переиспользуемые CI/CD-шаблоны для трёх движков, поиск секретов Gitleaks, Hadolint, проверка non-root и подпись образов cosign."
-          },
-          repos: ["pipeline-platform", "ci-security-baseline"]
+          ru: "<strong>Сборка:</strong> <code>pipeline-platform</code> и <code>ci-security-baseline</code> гоняют тесты, линтеры, Trivy и Gitleaks.",
+          en: "<strong>Build:</strong> <code>pipeline-platform</code> and <code>ci-security-baseline</code> run tests, linters, Trivy, and Gitleaks."
         },
         {
-          id: "deliver",
-          num: "03",
-          filter: "k8s",
-          title: { en: "Deliver", ru: "Доставка" },
-          tools: "Helm v3 · Kustomize · Argo CD",
-          desc: {
-            en: "Multi-environment promotion (dev → stage → prod), JSON Schema validation rejecting :latest, strict kubeconform checks, and GitOps rollbacks.",
-            ru: "Продвижение между средами (dev → stage → prod), JSON Schema с запретом :latest, строгий kubeconform и откаты через GitOps."
-          },
-          repos: ["k8s-platform-blueprint", "platform-gitops", "helm-app-starter"]
+          ru: "<strong>Выкатка:</strong> <code>platform-gitops</code> и <code>helm-app-starter</code> ведут dev → stage → prod с проверкой схем и откатом.",
+          en: "<strong>Delivery:</strong> <code>platform-gitops</code> and <code>helm-app-starter</code> manage dev → stage → prod with schema checks and rollback."
         },
         {
-          id: "operate",
-          num: "04",
-          filter: "tools",
-          title: { en: "Operate", ru: "Эксплуатация" },
-          tools: "Python · Bash · PostgreSQL",
-          desc: {
-            en: "Internal ops service with audit logs and Redis workers, verified pg_dump backups with SHA-256 manifests, and one-command pod diagnostics.",
-            ru: "Внутренний ops-сервис с аудит-логом и Redis-воркерами, проверяемые бэкапы pg_dump с SHA-256 и сбор диагностики подов одной командой."
-          },
-          repos: ["opsforge", "pg-backup-ops", "k8s-debug-kit"]
-        },
-        {
-          id: "observe",
-          num: "05",
-          filter: "obs",
-          title: { en: "Observe", ru: "Наблюдаемость" },
-          tools: "Prometheus · Loki · Grafana",
-          desc: {
-            en: "Alerting and logging stack, zero-dependency Nginx SLO exporter with burn-rate alerts, error budget CLI, and blameless postmortem runbooks.",
-            ru: "Стек метрик и логов, лёгкий экспортер Nginx SLO с burn-rate алертами, калькулятор error budget и ранбуки разбора инцидентов."
-          },
-          repos: ["observability-suite", "nginx-slo-exporter", "incident-postmortems-lab"]
+          ru: "<strong>Работа и дежурства:</strong> <code>opsforge</code>, <code>pg-backup-ops</code>, <code>k8s-debug-kit</code> и стек <code>observability-suite</code>.",
+          en: "<strong>Operations:</strong> <code>opsforge</code>, <code>pg-backup-ops</code>, <code>k8s-debug-kit</code>, and the <code>observability-suite</code> stack."
         }
       ];
 
@@ -1503,29 +948,29 @@
           categories: ["k8s", "platform"],
           tags: ["Kubernetes", "Helm v3", "GitLab CI", "Argo CD", "Prometheus"],
           desc: {
-            en: "End-to-end Kubernetes blueprint covering cluster bootstrap (kind/kubeadm), Deployment/Service/Ingress, Helm v3 chart with ConfigMap/Secret/HPA/PDB, 5-stage GitLab CI/CD, Prometheus/Grafana monitoring, Argo CD GitOps, and pod-diag.sh runbook.",
-            ru: "Сквозной Kubernetes-шаблон: поднятие кластера (kind/kubeadm), Deployment/Service/Ingress, Helm v3 чарт (ConfigMap/Secret/HPA/PDB), 5-этапный GitLab CI/CD, мониторинг Prometheus/Grafana, Argo CD GitOps и ранбук pod-diag.sh."
+            ru: "Полный учебно-рабочий шаблон Kubernetes: поднятие кластера (kind/kubeadm), Deployment/Service/Ingress, Helm v3 (ConfigMap/Secret/HPA/PDB), 5 этапов GitLab CI/CD, Prometheus/Grafana, Argo CD и ранбук pod-diag.sh.",
+            en: "End-to-end Kubernetes reference setup: cluster bootstrap (kind/kubeadm), Deployment/Service/Ingress, Helm v3 chart (ConfigMap/Secret/HPA/PDB), 5-stage GitLab CI/CD, Prometheus/Grafana, Argo CD, and pod-diag.sh runbook."
           },
           highlights: {
-            en: [
-              "Reproducible cluster bootstrap docs for kind and kubeadm",
-              "Helm v3 chart with ConfigMap, Secret, HPA, and PDB defaults",
-              "5-stage GitLab CI/CD pipeline and Argo CD GitOps sync layout",
-              "Bundled Prometheus/Grafana dashboards plus pod-diag.sh troubleshooting guide"
-            ],
             ru: [
-              "Инструкции воспроизводимого запуска кластера на kind и kubeadm",
+              "Инструкции по запуску кластера на kind и kubeadm",
               "Helm v3 чарт с ConfigMap, Secret, HPA и PDB",
-              "5-этапный пайплайн GitLab CI/CD и конфигурация Argo CD GitOps",
-              "Мониторинг Prometheus/Grafana и ранбук диагностики pod-diag.sh"
+              "5-этапный пайплайн GitLab CI/CD и структура под Argo CD",
+              "Мониторинг Prometheus/Grafana и скрипт диагностики pod-diag.sh"
+            ],
+            en: [
+              "Bootstrap instructions for kind and kubeadm clusters",
+              "Helm v3 chart with ConfigMap, Secret, HPA, and PDB",
+              "5-stage GitLab CI/CD pipeline and Argo CD GitOps layout",
+              "Prometheus/Grafana setup and pod-diag.sh troubleshooting guide"
             ]
           },
           checks: {
-            en: ["promtool alert unit tests", "GitHub Actions CI validation", "Russian documentation (README.ru.md)"],
-            ru: ["Юнит-тесты алертов promtool", "Проверки в GitHub Actions", "Документация на русском (README.ru.md)"]
+            ru: ["promtool-тесты алертов", "CI в GitHub Actions", "есть README.ru.md"],
+            en: ["promtool alert unit tests", "GitHub Actions CI", "includes README.ru.md"]
           },
           extraLinks: [
-            { labelKey: "ruReadmeLink", url: "https://github.com/qwertqaze102-prog/k8s-platform-blueprint/blob/main/README.ru.md" }
+            { key: "ruReadme", url: "https://github.com/qwertqaze102-prog/k8s-platform-blueprint/blob/main/README.ru.md" }
           ]
         },
         {
@@ -1534,29 +979,29 @@
           categories: ["platform", "tools"],
           tags: ["Python", "Flask", "Redis", "Prometheus", "cosign"],
           desc: {
-            en: "Internal ops service: host inventory CRUD with API-key auth, HTTP health sweeps, Redis worker jobs with retries, audit log, and Prometheus /metrics. Publishes multi-arch GHCR images signed with keyless cosign.",
-            ru: "Внутренний ops-сервис: CRUD инвентаря хостов с API-ключами, HTTP-проверки доступности, фоновые задачи Redis с ретраями, аудит-лог и метрики Prometheus /metrics. Публикует multi-arch образы в GHCR с подписью keyless cosign."
+            ru: "Небольшой внутренний ops-сервис: инвентарь хостов (CRUD + API-ключ), HTTP-проверки через Redis-воркер с ретраями, аудит-лог и /metrics для Prometheus. Образы multi-arch в GHCR подписаны keyless cosign.",
+            en: "Small internal ops service: host inventory CRUD with API-key auth, Redis worker health sweeps with retries, audit log, and Prometheus /metrics. Multi-arch GHCR images signed with keyless cosign."
           },
           highlights: {
-            en: [
-              "Flask REST API for host inventory with API-key authentication and audit logging",
-              "Redis-backed background health sweeps with retry semantics",
-              "Native Prometheus /metrics endpoint and Docker Compose local setup",
-              "Multi-arch GHCR container releases signed with Sigstore keyless cosign"
-            ],
             ru: [
-              "Flask REST API для инвентаря хостов с авторизацией по API-ключу и аудит-логом",
-              "Фоновые HTTP-проверки на Redis с повторными попытками",
-              "Эндпоинт /metrics для Prometheus и запуск через Docker Compose",
-              "Multi-arch образы в GHCR, подписанные keyless cosign"
+              "Flask API для учёта хостов с авторизацией по API-ключу и журналом действий",
+              "Фоновые HTTP-проверки через Redis с повторными попытками",
+              "Метрики Prometheus на /metrics и локальный запуск через Compose",
+              "Multi-arch релизы в GHCR с подписью Sigstore keyless cosign"
+            ],
+            en: [
+              "Flask API for host inventory with API-key auth and audit logging",
+              "Redis-backed background HTTP sweeps with retry handling",
+              "Prometheus /metrics endpoint and local Docker Compose setup",
+              "Multi-arch GHCR images signed with keyless Sigstore cosign"
             ]
           },
           checks: {
-            en: ["ruff lint checks", "pytest automated test suite", "Multi-arch Docker build & signature"],
-            ru: ["Линтер ruff", "Тесты pytest", "Multi-arch сборка Docker и подпись"]
+            ru: ["ruff", "pytest", "multi-arch сборка и подпись cosign"],
+            en: ["ruff lint", "pytest suite", "multi-arch Docker build & cosign signature"]
           },
           extraLinks: [
-            { labelKey: "roadmapLink", url: "https://github.com/users/qwertqaze102-prog/projects/1" }
+            { key: "roadmapLink", url: "https://github.com/users/qwertqaze102-prog/projects/1" }
           ]
         },
         {
@@ -1565,26 +1010,26 @@
           categories: ["platform"],
           tags: ["AWS", "Terraform", "EKS 1.31", "RDS", "OIDC"],
           desc: {
-            en: "AWS Terraform baseline (dev/prod): S3+DynamoDB state (PITR), keyless GitHub Actions OIDC, VPC with Flow Logs and zero-NAT S3 Gateway Endpoint, EKS 1.31 + IRSA, Multi-AZ RDS PostgreSQL 16, CloudWatch Alarms, and immutable ECR.",
-            ru: "Базовый AWS Terraform (dev/prod): state в S3+DynamoDB (PITR), keyless GitHub Actions OIDC, VPC с Flow Logs и S3 Gateway Endpoint без NAT, EKS 1.31 + IRSA, Multi-AZ RDS PostgreSQL 16, алерты CloudWatch и immutable ECR."
+            ru: "База AWS на Terraform (dev/prod): state в S3+DynamoDB с PITR, вход из GitHub Actions по OIDC, VPC с Flow Logs и S3 Gateway Endpoint без NAT, EKS 1.31 + IRSA, Multi-AZ RDS PostgreSQL 16, CloudWatch и immutable ECR.",
+            en: "AWS Terraform baseline (dev/prod): S3+DynamoDB state (PITR), keyless GitHub Actions OIDC, VPC with Flow Logs and zero-NAT S3 Gateway Endpoint, EKS 1.31 + IRSA, Multi-AZ RDS PostgreSQL 16, CloudWatch alarms, and immutable ECR."
           },
           highlights: {
-            en: [
-              "Remote Terraform state backend using S3 + DynamoDB locking with PITR",
-              "Keyless GitHub Actions OIDC federation instead of static IAM access keys",
-              "EKS 1.31 with KMS encryption, IMDSv2, and IRSA (EBS CSI, External Secrets)",
-              "Multi-AZ RDS PostgreSQL 16, CloudWatch dashboard/alarms, immutable ECR"
-            ],
             ru: [
               "Удалённый state Terraform в S3 + DynamoDB с PITR",
-              "Авторизация GitHub Actions через OIDC без статических IAM-ключей",
+              "OIDC для GitHub Actions вместо долгих IAM-ключей",
               "EKS 1.31 с KMS, IMDSv2 и IRSA (EBS CSI, External Secrets)",
-              "Multi-AZ RDS PostgreSQL 16, дашборды/алерты CloudWatch и immutable ECR"
+              "Multi-AZ RDS PostgreSQL 16, CloudWatch и immutable ECR"
+            ],
+            en: [
+              "Remote Terraform state in S3 + DynamoDB with PITR",
+              "Keyless GitHub Actions OIDC instead of static IAM keys",
+              "EKS 1.31 with KMS, IMDSv2, and IRSA (EBS CSI, External Secrets)",
+              "Multi-AZ RDS PostgreSQL 16, CloudWatch alarms, and immutable ECR"
             ]
           },
           checks: {
-            en: ["terraform validate", "tflint rules", "Trivy IaC misconfiguration scan"],
-            ru: ["terraform validate", "Проверки tflint", "Сканирование IaC через Trivy"]
+            ru: ["terraform validate", "tflint", "Trivy config scan"],
+            en: ["terraform validate", "tflint", "Trivy config scan"]
           },
           extraLinks: []
         },
@@ -1594,24 +1039,24 @@
           categories: ["k8s"],
           tags: ["Kustomize", "Argo CD", "kubeconform", "NetworkPolicy"],
           desc: {
-            en: "Multi-environment Kubernetes repo (dev, stage, prod) with scoped namespaces, NetworkPolicies, Ingress TLS, and rollback docs. Validated with kustomize build and kubeconform -strict.",
-            ru: "Мультиокруженный Kubernetes-репозиторий (dev, stage, prod): изолированные namespace, NetworkPolicies, Ingress TLS и документация по откатам. Проверяется kustomize build и kubeconform -strict."
+            ru: "Репозиторий манифестов на три среды (dev, stage, prod): отдельные namespace, NetworkPolicies, Ingress TLS и заметки по откатам. Проверяется через kustomize build и kubeconform -strict.",
+            en: "Multi-environment Kubernetes repo (dev, stage, prod) with scoped namespaces, NetworkPolicies, Ingress TLS, and rollback notes. Validated with kustomize build and kubeconform -strict."
           },
           highlights: {
-            en: [
-              "Clean Kustomize base + environment overlays for dev, stage, and prod",
-              "Scoped namespaces with restrictive NetworkPolicies and Ingress TLS",
-              "Documented promotion and rollback workflow for Argo CD"
-            ],
             ru: [
-              "База Kustomize и отдельные оверлеи для dev, stage и prod",
-              "Изолированные namespace с NetworkPolicies и Ingress TLS",
-              "Описанный процесс продвижения релизов и откатов в Argo CD"
+              "База Kustomize и оверлеи dev, stage, prod",
+              "Изолированные namespace, NetworkPolicies и Ingress TLS",
+              "Описанный порядок продвижения и откатов для Argo CD"
+            ],
+            en: [
+              "Kustomize base plus dev, stage, and prod overlays",
+              "Scoped namespaces, NetworkPolicies, and Ingress TLS",
+              "Promotion and rollback instructions for Argo CD"
             ]
           },
           checks: {
-            en: ["kustomize build for all environments", "kubeconform -strict schema validation"],
-            ru: ["kustomize build для всех сред", "Строгая проверка схем kubeconform -strict"]
+            ru: ["kustomize build по всем средам", "kubeconform -strict"],
+            en: ["kustomize build for all envs", "kubeconform -strict"]
           },
           extraLinks: []
         },
@@ -1621,24 +1066,24 @@
           categories: ["platform"],
           tags: ["Terraform", "Ansible", "Linux", "Docker", "Hardening"],
           desc: {
-            en: "Terraform modules (network, compute, firewall) for dev and prod plus Ansible roles for base packages, SSH hardening, Docker, and node_exporter.",
-            ru: "Модули Terraform (сеть, compute, firewall) для dev и prod плюс роли Ansible для базовых пакетов, харденинга SSH, Docker и node_exporter."
+            ru: "Модули Terraform (сеть, compute, firewall) для dev и prod плюс роли Ansible: базовые пакеты, настройка SSH, Docker и node_exporter.",
+            en: "Terraform modules (network, compute, firewall) for dev and prod plus Ansible roles for base packages, SSH hardening, Docker, and node_exporter."
           },
           highlights: {
-            en: [
-              "Reusable Terraform modules separated by environment (dev/prod)",
-              "Ansible roles for base OS setup, SSH hardening, Docker Engine, and node_exporter",
-              "Minimal dependencies for predictable bare-metal or VM provisioning"
-            ],
             ru: [
-              "Переиспользуемые модули Terraform с разделением на dev и prod",
-              "Роли Ansible: базовые пакеты, харденинг SSH, Docker и node_exporter",
-              "Минимум зависимостей для предсказуемой настройки серверов и VM"
+              "Модули Terraform раздельно для dev и prod",
+              "Роли Ansible: базовые пакеты, SSH hardening, Docker, node_exporter",
+              "Минимум лишнего — легко адаптировать под обычные VPS или VM"
+            ],
+            en: [
+              "Terraform modules separated into dev and prod",
+              "Ansible roles for base OS, SSH hardening, Docker, and node_exporter",
+              "Minimal dependencies, easy to adapt to plain VPS or VMs"
             ]
           },
           checks: {
-            en: ["terraform validate", "tflint checks", "Ansible syntax checks"],
-            ru: ["terraform validate", "Проверки tflint", "Проверка синтаксиса Ansible"]
+            ru: ["terraform validate", "tflint", "ansible syntax check"],
+            en: ["terraform validate", "tflint", "Ansible syntax checks"]
           },
           extraLinks: []
         },
@@ -1648,24 +1093,24 @@
           categories: ["obs"],
           tags: ["Prometheus", "Alertmanager", "Loki", "Promtail", "Grafana"],
           desc: {
-            en: "Compose stack with Prometheus, Alertmanager, Loki, Promtail, Blackbox exporter, Grafana provisioning, and a TargetDown runbook. Rules are unit-tested with promtool test rules.",
-            ru: "Docker Compose стек с Prometheus, Alertmanager, Loki, Promtail, Blackbox exporter, провижинингом Grafana и ранбуком TargetDown. Правила алертов покрыты тестами promtool test rules."
+            ru: "Готовый Compose-стек: Prometheus, Alertmanager, Loki, Promtail, Blackbox exporter, провижининг Grafana и ранбук на TargetDown. Алерты проверяются через promtool test rules.",
+            en: "Docker Compose stack with Prometheus, Alertmanager, Loki, Promtail, Blackbox exporter, Grafana provisioning, and a TargetDown runbook. Rules are tested with promtool test rules."
           },
           highlights: {
-            en: [
-              "Turnkey Compose observability stack combining metrics, logs, and synthetic probes",
-              "Provisioned Grafana dashboards and datasources as code",
-              "Actionable TargetDown runbook paired with tested alert rules"
-            ],
             ru: [
-              "Готовый Compose-стек: метрики, логи и внешние пробы доступности",
-              "Дашборды и источники данных Grafana как код (provisioning)",
-              "Ранбук TargetDown в связке с протестированными правилами алертов"
+              "Метрики, логи и внешние пробы в одном Compose-стеке",
+              "Дашборды и источники данных Grafana как код",
+              "Короткий ранбук на TargetDown вместе с тестами правил"
+            ],
+            en: [
+              "Metrics, logs, and synthetic probes in one Compose stack",
+              "Grafana datasources and dashboards provisioned as code",
+              "TargetDown runbook paired with unit-tested alert rules"
             ]
           },
           checks: {
-            en: ["promtool test rules unit tests", "GitHub Actions CI checks"],
-            ru: ["Юнит-тесты promtool test rules", "Проверки в GitHub Actions"]
+            ru: ["promtool test rules", "GitHub Actions CI"],
+            en: ["promtool test rules", "GitHub Actions CI"]
           },
           extraLinks: []
         },
@@ -1675,24 +1120,24 @@
           categories: ["cicd"],
           tags: ["GitHub Actions", "GitLab CI", "Jenkins", "Hadolint"],
           desc: {
-            en: "Reusable CI/CD templates for containerized services across three engines, with a tested sample app and hadolint checks on the Dockerfile.",
-            ru: "Переиспользуемые CI/CD-шаблоны для контейнерных сервисов под три движка, тестовое приложение и проверки Dockerfile через hadolint."
+            ru: "Шаблоны CI/CD для контейнерных сервисов сразу под три системы — GitHub Actions, GitLab CI и Jenkins. Внутри тестовый сервис и проверка Dockerfile через hadolint.",
+            en: "Reusable CI/CD templates for containerized services across GitHub Actions, GitLab CI, and Jenkins, with a tested sample app and hadolint Dockerfile checks."
           },
           highlights: {
-            en: [
-              "Unified delivery templates for GitHub Actions, GitLab CI, and Jenkins",
-              "Tested reference container app exercising each pipeline stage",
-              "Best-practice Dockerfile linting integrated via hadolint"
-            ],
             ru: [
-              "Унифицированные шаблоны доставки для GitHub Actions, GitLab CI и Jenkins",
-              "Тестовое контейнерное приложение для проверки каждого этапа",
+              "Одинаковая логика пайплайнов для трёх CI-движков",
+              "Простой пример сервиса, на котором проверяется сборка",
               "Линтинг Dockerfile через hadolint"
+            ],
+            en: [
+              "Consistent pipeline templates across three CI engines",
+              "Sample container app exercising build and test stages",
+              "Dockerfile linting via hadolint"
             ]
           },
           checks: {
-            en: ["hadolint Dockerfile checks", "Sample app automated tests"],
-            ru: ["Проверка Dockerfile в hadolint", "Автотесты тестового приложения"]
+            ru: ["hadolint", "тесты примера приложения"],
+            en: ["hadolint", "sample app tests"]
           },
           extraLinks: []
         },
@@ -1702,24 +1147,24 @@
           categories: ["cicd"],
           tags: ["Trivy", "Gitleaks", "Hadolint", "DevSecOps"],
           desc: {
-            en: "Reusable DevSecOps workflow combining secret scanning, Dockerfile linting, non-root image enforcement via docker inspect, and Trivy vulnerability/misconfig checks, plus pre-commit config.",
-            ru: "Переиспользуемый DevSecOps-пайплайн: поиск секретов, линтинг Dockerfile, проверка non-root через docker inspect, сканирование уязвимостей и конфигов Trivy, плюс pre-commit конфиг."
+            ru: "Переиспользуемый workflow для проверок безопасности: поиск секретов Gitleaks, Hadolint, проверка non-root через docker inspect, Trivy на уязвимости и мисконфиги, плюс pre-commit.",
+            en: "Reusable security workflow combining Gitleaks secret scanning, Hadolint, non-root check via docker inspect, Trivy vulnerability/misconfig checks, and pre-commit config."
           },
           highlights: {
-            en: [
-              "Gitleaks secret scanning on commits and pull requests",
-              "Hadolint Dockerfile checks and explicit non-root user enforcement",
-              "Trivy vulnerability and misconfiguration scanning plus pre-commit hooks"
-            ],
             ru: [
-              "Поиск утечек секретов через Gitleaks",
-              "Проверки Dockerfile в Hadolint и контроль запуска не от root",
-              "Сканирование уязвимостей/мисконфигов Trivy и готовый pre-commit"
+              "Gitleaks против случайных ключей и токенов в коммитах",
+              "Hadolint и жёсткая проверка, что образ не запускается от root",
+              "Trivy по образу и конфигам, плюс готовый .pre-commit-config.yaml"
+            ],
+            en: [
+              "Gitleaks scanning to catch leaked keys and tokens",
+              "Hadolint plus non-root container user assertion",
+              "Trivy image/config scanning and ready pre-commit config"
             ]
           },
           checks: {
-            en: ["docker inspect non-root assertion", "Trivy + Gitleaks + Hadolint CI gates"],
-            ru: ["Проверка non-root через docker inspect", "CI-гейты Trivy, Gitleaks и Hadolint"]
+            ru: ["docker inspect non-root", "Trivy / Gitleaks / Hadolint"],
+            en: ["docker inspect non-root", "Trivy / Gitleaks / Hadolint"]
           },
           extraLinks: []
         },
@@ -1729,24 +1174,24 @@
           categories: ["k8s", "cicd"],
           tags: ["Helm v3", "JSON Schema", "HPA", "PDB", "OCI"],
           desc: {
-            en: "Hardened Helm chart for stateless HTTP services: JSON Schema validation rejecting :latest, non-root read-only FS, PDB, HPA, topology spread, NetworkPolicy, ServiceMonitor, and GHCR OCI publishing.",
-            ru: "Защищённый Helm v3 чарт для stateless HTTP-сервисов: валидация JSON Schema с запретом :latest, non-root и read-only FS, PDB, HPA, topology spread, NetworkPolicy, ServiceMonitor и публикация в GHCR OCI."
+            ru: "Helm v3 чарт для stateless HTTP-сервисов со здравыми дефолтами: JSON Schema запрещает :latest, non-root и read-only FS, PDB, HPA, topology spread, NetworkPolicy, ServiceMonitor и публикация OCI в GHCR.",
+            en: "Hardened Helm v3 chart for stateless HTTP services: JSON Schema rejects :latest, non-root read-only FS, PDB, HPA, topology spread, NetworkPolicy, ServiceMonitor, and GHCR OCI publishing."
           },
           highlights: {
-            en: [
-              "values.schema.json validation rejecting untagged or :latest images",
-              "Security-first pod spec: non-root user and read-only root filesystem",
-              "Production primitives built in: PDB, HPA, topology spread, NetworkPolicy, ServiceMonitor"
-            ],
             ru: [
-              "Валидация values.schema.json с запретом тегов :latest",
-              "Безопасный pod spec: non-root пользователь и read-only файловая система",
-              "Встроенные PDB, HPA, topology spread, NetworkPolicy и ServiceMonitor"
+              "values.schema.json не пускает :latest и пустые теги",
+              "Запуск от non-root и корневая ФС только для чтения",
+              "Сразу есть PDB, HPA, topology spread, NetworkPolicy и ServiceMonitor"
+            ],
+            en: [
+              "values.schema.json rejects :latest and untagged images",
+              "Non-root user and read-only root filesystem by default",
+              "Includes PDB, HPA, topology spread, NetworkPolicy, and ServiceMonitor"
             ]
           },
           checks: {
-            en: ["helm lint & schema tests", "kubeconform validation", "GHCR OCI chart publish workflow"],
-            ru: ["helm lint и тесты схем", "Валидация kubeconform", "Публикация OCI-чарта в GHCR"]
+            ru: ["helm lint и тесты схемы", "kubeconform", "OCI публикация в GHCR"],
+            en: ["helm lint & schema tests", "kubeconform", "GHCR OCI publish workflow"]
           },
           extraLinks: []
         },
@@ -1754,26 +1199,26 @@
           name: "k8s-debug-kit",
           version: "v1.0.0",
           categories: ["tools", "k8s"],
-          tags: ["Bash", "Python", "Kubernetes", "Troubleshooting"],
+          tags: ["Bash", "Python", "Kubernetes"],
           desc: {
-            en: "kdiag.sh packs pod events, endpoints, NetworkPolicies, and current/previous logs into one archive during incidents. check_manifests.py catches :latest tags, missing probes/limits, and privileged pods offline.",
-            ru: "kdiag.sh собирает события подов, endpoints, NetworkPolicies и текущие/предыдущие логи в один .tar.gz архив при инциденте. check_manifests.py офлайн ловит :latest, отсутствие проб/лимитов и privileged-поды."
+            ru: "Две утилиты для инцидентов: kdiag.sh складывает поды, события, endpoints, NetworkPolicies и текущие/прошлые логи в один .tar.gz; check_manifests.py офлайн ловит :latest, privileged и отсутствие проб/лимитов.",
+            en: "Two small tools for incidents: kdiag.sh packs pods, events, endpoints, NetworkPolicies, and current/previous logs into one .tar.gz; check_manifests.py catches :latest, privileged pods, and missing probes/limits offline."
           },
           highlights: {
-            en: [
-              "kdiag.sh collects pods, events, services/endpoints/ingress, NetworkPolicies, kubectl top, and logs",
-              "check_manifests.py validates Deployment/StatefulSet/DaemonSet YAML offline",
-              "Flags :latest tags, missing requests/limits/readinessProbe, privileged, and missing runAsNonRoot"
-            ],
             ru: [
-              "kdiag.sh собирает поды, события, services/endpoints/ingress, NetworkPolicies, kubectl top и логи",
-              "check_manifests.py офлайн проверяет Deployment/StatefulSet/DaemonSet YAML",
-              "Находит :latest, отсутствие requests/limits/readinessProbe, privileged и отсутствие runAsNonRoot"
+              "kdiag.sh: поды, events, services/endpoints/ingress, NetworkPolicies, kubectl top, логи",
+              "check_manifests.py: офлайн-проверка Deployment, StatefulSet и DaemonSet YAML",
+              "Ловит :latest, missing requests/limits/readinessProbe, privileged, отсутствие runAsNonRoot"
+            ],
+            en: [
+              "kdiag.sh: pods, events, services/endpoints/ingress, NetworkPolicies, kubectl top, logs",
+              "check_manifests.py: offline check for Deployment, StatefulSet, and DaemonSet YAML",
+              "Flags :latest, missing requests/limits/readinessProbe, privileged, and missing runAsNonRoot"
             ]
           },
           checks: {
-            en: ["pytest test suite", "Shell & YAML validation in CI"],
-            ru: ["Тесты pytest", "Проверки скриптов и YAML в CI"]
+            ru: ["pytest", "проверки скриптов и YAML в CI"],
+            en: ["pytest", "shell and YAML checks in CI"]
           },
           extraLinks: []
         },
@@ -1783,26 +1228,26 @@
           categories: ["tools"],
           tags: ["Python", "PostgreSQL", "Docker", "SHA-256", "cosign"],
           desc: {
-            en: "Zero-dependency wrapper around pg_dump: gzip output, .sha256 sidecar manifests, integrity verification, and count-based rotation with JSON logs. Signed multi-arch GHCR images.",
-            ru: "Обёртка над pg_dump без сторонних Python-зависимостей: gzip-сжатие, .sha256 манифесты, проверка целостности и ротация по количеству с JSON-логами. Подписанные multi-arch образы в GHCR."
+            ru: "Обёртка вокруг pg_dump без сторонних Python-библиотек: gzip, файлы .sha256, проверка целостности архивов и ротация с JSON-логами. Multi-arch образы в GHCR подписаны keyless cosign.",
+            en: "Zero-dependency Python wrapper around pg_dump: gzip compression, .sha256 sidecars, integrity verification, and count-based rotation with JSON logs. Multi-arch GHCR images signed with keyless cosign."
           },
           highlights: {
-            en: [
-              "Zero third-party Python dependencies (pure stdlib around pg_dump)",
-              "Creates gzipped backups with .sha256 sidecar manifests and JSON logs",
-              "Built-in --dry-run testing, verify command, and count-based retention",
-              "Multi-arch GHCR images signed with keyless Sigstore cosign"
-            ],
             ru: [
-              "Ноль сторонних Python-зависимостей (только stdlib поверх pg_dump)",
-              "Создаёт gzip-бэкапы с .sha256 манифестами и JSON-логами",
-              "Встроенный --dry-run, команда verify и ротация по числу копий",
-              "Multi-arch образы в GHCR с подписью keyless Sigstore cosign"
+              "Только стандартная библиотека Python поверх pg_dump",
+              "Gzip-бэкапы, .sha256 манифесты и JSON-логи",
+              "Команда verify, режим --dry-run и ротация по числу копий",
+              "Образы multi-arch в GHCR с подписью keyless cosign"
+            ],
+            en: [
+              "Pure Python stdlib wrapper around pg_dump",
+              "Gzip archives, .sha256 sidecars, and JSON logs",
+              "verify command, --dry-run mode, and count-based retention",
+              "Multi-arch GHCR images signed with keyless cosign"
             ]
           },
           checks: {
-            en: ["pytest unit tests", "cosign keyless signature verification"],
-            ru: ["Юнит-тесты pytest", "Проверка подписи keyless cosign"]
+            ru: ["pytest", "проверка подписи cosign"],
+            en: ["pytest", "cosign signature check"]
           },
           extraLinks: []
         },
@@ -1810,28 +1255,28 @@
           name: "nginx-slo-exporter",
           version: "v1.1.0",
           categories: ["obs", "tools"],
-          tags: ["Python", "Nginx", "Prometheus", "Grafana", "SLO"],
+          tags: ["Python", "Nginx", "Prometheus", "Grafana", "SLO", "cosign"],
           desc: {
-            en: "Zero-dependency exporter tailing Nginx JSON access logs with RED metrics and latency buckets, bundled with log_format snippet, multi-window 5xx burn-rate alerts, Grafana dashboard JSON, and signed GHCR images.",
-            ru: "Экспортер без сторонних зависимостей для чтения JSON access-логов Nginx с RED-метриками и гистограммой задержек. В комплекте: log_format, burn-rate алерты 5xx, дашборд Grafana и подписанные образы GHCR."
+            ru: "Экспортер без зависимостей: читает JSON access-логи Nginx и отдаёт счётчики запросов и гистограмму задержек. Внутри сниппет log_format, алерты burn-rate 5xx, дашборд Grafana и подписанные образы GHCR (cosign).",
+            en: "Zero-dependency exporter tailing Nginx JSON access logs for request counts and latency buckets. Ships with log_format snippet, 5xx burn-rate alerts, Grafana dashboard JSON, and signed GHCR images (cosign)."
           },
           highlights: {
-            en: [
-              "Tails JSON access logs and serves /metrics and /healthz on port 9118",
-              "Fast-burn (5m/1h) and slow-burn (6h) 5xx alert rules validated via promtool",
-              "Provisioned Grafana dashboard JSON (RPS, error ratio, p50/p95/p99 latency)",
-              "Multi-arch GHCR images signed with keyless Sigstore cosign"
-            ],
             ru: [
-              "Читает JSON access-логи и отдаёт /metrics и /healthz на порту 9118",
-              "Fast-burn (5m/1h) и slow-burn (6h) алерты 5xx с проверкой promtool",
-              "Готовый дашборд Grafana (RPS, error ratio, p50/p95/p99)",
-              "Multi-arch образы в GHCR с подписью keyless Sigstore cosign"
+              "Эндпоинты /metrics и /healthz на порту 9118",
+              "Алерты fast-burn (5m/1h) и slow-burn (6h), проверенные promtool",
+              "Готовый дашборд Grafana: RPS, доля 5xx, p50/p95/p99",
+              "Multi-arch образы GHCR, подписанные keyless cosign"
+            ],
+            en: [
+              "Serves /metrics and /healthz on port 9118",
+              "Fast-burn (5m/1h) and slow-burn (6h) 5xx alerts checked with promtool",
+              "Provisioned Grafana dashboard: RPS, error ratio, p50/p95/p99",
+              "Multi-arch GHCR images signed with keyless cosign"
             ]
           },
           checks: {
-            en: ["promtool check rules", "pytest suite", "cosign keyless signature"],
-            ru: ["promtool check rules", "Тесты pytest", "Подпись keyless cosign"]
+            ru: ["promtool check rules", "pytest", "cosign"],
+            en: ["promtool check rules", "pytest", "cosign"]
           },
           extraLinks: []
         },
@@ -1839,62 +1284,58 @@
           name: "incident-postmortems-lab",
           version: "v1.0.0",
           categories: ["obs"],
-          tags: ["SRE", "Python", "SLO", "Runbooks", "Postmortem"],
+          tags: ["SRE", "Python", "SLO", "Runbooks"],
           desc: {
-            en: "Error budget and burn-rate calculator CLI (error_budget.py), blameless postmortem template, worked SEV-2 node-drain example, and p99 latency triage runbook.",
-            ru: "CLI-калькулятор error budget и burn-rate (error_budget.py), шаблон blameless postmortem, разобранный кейс SEV-2 (node drain) и ранбук по диагностике p99-латентности."
+            ru: "Калькулятор error budget и порогов burn-rate (error_budget.py), короткий шаблон blameless postmortem, разобранный пример SEV-2 и чек-лист диагностики p99.",
+            en: "Error budget and burn-rate CLI (error_budget.py), concise blameless postmortem template, worked SEV-2 example, and p99 latency triage checklist."
           },
           highlights: {
-            en: [
-              "Stdlib error_budget.py CLI computing budget minutes and Google SRE burn-rate thresholds",
-              "Concise blameless postmortem template for consistent reviews",
-              "Worked SEV-2 checkout 502 example and p99 latency triage checklist"
-            ],
             ru: [
-              "Stdlib-утилита error_budget.py: остаток бюджета и пороги burn-rate",
-              "Лаконичный шаблон blameless postmortem для разбора инцидентов",
-              "Разобранный пример SEV-2 (checkout 502) и чек-лист диагностики p99"
+              "CLI error_budget.py без внешних зависимостей",
+              "Шаблон разбора инцидентов без поиска виноватых",
+              "Пример SEV-2 (checkout 502) и ранбук по высокой задержке p99"
+            ],
+            en: [
+              "Stdlib error_budget.py CLI with multi-window burn-rate thresholds",
+              "Concise blameless postmortem template",
+              "Worked SEV-2 checkout 502 example and p99 triage checklist"
             ]
           },
           checks: {
-            en: ["pytest tests in CI", "Markdown templates & examples"],
-            ru: ["Тесты pytest в CI", "Готовые шаблоны и примеры Markdown"]
+            ru: ["pytest в CI", "шаблоны и примеры в Markdown"],
+            en: ["pytest in CI", "Markdown templates and examples"]
           },
           extraLinks: []
         }
       ];
 
-      const PILLARS = [
+      const NOTES = [
         {
-          icon: "layers",
-          title: { en: "Infrastructure as Code & Hardening", ru: "IaC и харденинг" },
+          title: { ru: "Без :latest и без root", en: "No :latest, no root" },
           text: {
-            en: "Reusable Terraform modules separated by environment, remote state with locking, keyless OIDC federation, and Ansible roles covering SSH, firewall, Docker, and baseline telemetry.",
-            ru: "Переиспользуемые модули Terraform с разделением сред, удалённый state с блокировками, keyless OIDC и роли Ansible для SSH, файрвола, Docker и базовой телеметрии."
+            ru: "В чартах и CI ставлю явные теги образов, non-root пользователя и read-only корневую файловую систему. Это ловит большую часть глупых ошибок ещё до кластера.",
+            en: "Charts and CI enforce pinned tags, non-root users, and read-only root filesystems. That catches most careless mistakes before they ever reach a cluster."
           }
         },
         {
-          icon: "shield",
-          title: { en: "Supply-Chain & Runtime Security", ru: "Безопасность сборки и рантайма" },
+          title: { ru: "Бэкап не считается, пока не проверен", en: "Backups only count when verified" },
           text: {
-            en: "Gitleaks secret scanning, Hadolint linting, Trivy vulnerability and misconfig gates, non-root read-only filesystems, immutable ECR tags, and keyless Sigstore cosign image signatures.",
-            ru: "Поиск секретов Gitleaks, проверки Hadolint, гейты Trivy, non-root и read-only ФС, неизменяемые теги ECR и подпись образов keyless Sigstore cosign."
+            ru: "Для Postgres держу sidecar .sha256 и проверку gzip-архивов рядом с ротацией — чтобы в момент восстановления не выяснилось, что файл битый.",
+            en: "Postgres backups ship with .sha256 sidecars, gzip integrity checks, and retention rotation — so a restore drill does not uncover a corrupt file."
           }
         },
         {
-          icon: "git",
-          title: { en: "GitOps & Safe Rollouts", ru: "GitOps и безопасные выкатки" },
+          title: { ru: "Секреты вне Git и без вечных ключей", en: "Keep secrets out of Git" },
           text: {
-            en: "Declarative Kustomize overlays and Helm v3 charts validated by JSON Schema and strict kubeconform before Argo CD syncs them — paired with HPA, PDB, and clear rollback docs.",
-            ru: "Декларативные оверлеи Kustomize и чарты Helm v3, проверяемые JSON Schema и kubeconform -strict перед синхронизацией Argo CD — вместе с HPA, PDB и понятным откатом."
+            ru: "В пайплайнах гоняется Gitleaks, а для AWS — OIDC из GitHub Actions вместо статических IAM-ключей, которые потом годами лежат в настройках.",
+            en: "Pipelines run Gitleaks, and AWS uses GitHub Actions OIDC instead of long-lived static IAM keys left forgotten in repo settings."
           }
         },
         {
-          icon: "activity",
-          title: { en: "Observability & Incident Readiness", ru: "Наблюдаемость и готовность к инцидентам" },
+          title: { ru: "Правила алертов тоже код", en: "Treat alert rules like code" },
           text: {
-            en: "Prometheus rules unit-tested with promtool, Loki/Promtail logging, multi-window 5xx burn-rate SLO alerts, one-command diagnostic bundles, and blameless postmortems.",
-            ru: "Правила Prometheus с тестами promtool, логирование Loki/Promtail, многооконные burn-rate SLO-алерты 5xx, сбор диагностики одной командой и blameless postmortem."
+            ru: "Если алерт нельзя проверить через promtool test rules и к нему нет короткого ранбука, он либо будет шуметь, либо пропустит реальный сбой.",
+            en: "If an alert rule isn't tested with promtool and paired with a short runbook, it will either wake everyone up for noise or miss the real outage."
           }
         }
       ];
@@ -1902,36 +1343,32 @@
       const SNIPPETS = [
         {
           id: "kdiag",
-          label: "k8s-debug-kit",
+          label: "kdiag.sh",
           repo: "k8s-debug-kit",
           desc: {
-            en: "Collect a pod diagnostic bundle during an incident and validate Kubernetes manifests offline.",
-            ru: "Сбор диагностического архива пода при инциденте и офлайн-проверка манифестов Kubernetes."
+            ru: "Собрать диагностический архив по поду и прогнать офлайн-проверку манифестов:",
+            en: "Grab a pod diagnostic bundle and lint Kubernetes manifests offline:"
           },
-          code: `# Collect pod events, endpoints, NetworkPolicies, and logs
-chmod +x kdiag.sh
+          code: `chmod +x kdiag.sh
 ./kdiag.sh commerce payments-api-7f8d9c4b6-abc12
 
-# Offline manifest baseline check
+pip install pyyaml
 python check_manifests.py examples/good.yaml
 python check_manifests.py examples/bad.yaml`
         },
         {
           id: "pgbackup",
-          label: "pg-backup-ops",
+          label: "pgbackup.py",
           repo: "pg-backup-ops",
           desc: {
-            en: "Run gzipped pg_dump backups with .sha256 sidecars, verification, dry-run testing, and rotation.",
-            ru: "Бэкапы pg_dump в gzip с .sha256 манифестами, проверкой целостности, dry-run и ротацией."
+            ru: "Сделать бэкап с ротацией и проверить контрольные суммы:",
+            en: "Run a rotated backup and verify checksums and gzip integrity:"
           },
-          code: `# Backup and keep newest 14 archives
-export PGPASSWORD=secret
+          code: `export PGPASSWORD=secret
 python3 pgbackup.py backup --host db.internal --user postgres --db appdb --out /backups --keep 14
-
-# Verify checksums and gzip integrity
 python3 pgbackup.py verify --dir /backups
 
-# Test without a live database
+# без живой базы
 python3 pgbackup.py backup --db appdb --out /tmp/pg-test --dry-run`
         },
         {
@@ -1939,261 +1376,157 @@ python3 pgbackup.py backup --db appdb --out /tmp/pg-test --dry-run`
           label: "nginx-slo-exporter",
           repo: "nginx-slo-exporter",
           desc: {
-            en: "Tail Nginx JSON access logs and expose Prometheus /metrics plus /healthz probe on port 9118.",
-            ru: "Чтение JSON access-логов Nginx и экспорт Prometheus /metrics и /healthz на порту 9118."
+            ru: "Запустить экспортер по JSON-логам Nginx и проверить подпись образа:",
+            en: "Run the exporter against Nginx JSON logs and verify the image signature:"
           },
-          code: `# Run zero-dependency SLO exporter
-python3 exporter.py --log /var/log/nginx/access.json --port 9118
+          code: `python3 exporter.py --log /var/log/nginx/access.json --port 9118
 
-# Verify signed multi-arch release image
 cosign verify ghcr.io/qwertqaze102-prog/nginx-slo-exporter:v1.0.0 \\
   --certificate-identity-regexp='^https://github\\.com/qwertqaze102-prog/nginx-slo-exporter/' \\
   --certificate-oidc-issuer='https://token.actions.githubusercontent.com'`
         },
         {
           id: "budget",
-          label: "incident-postmortems-lab",
+          label: "error_budget.py",
           repo: "incident-postmortems-lab",
           desc: {
-            en: "Calculate remaining error budget minutes, freeze recommendations, and burn-rate thresholds.",
-            ru: "Расчёт остатка error budget, рекомендаций по freeze и порогов burn-rate."
+            ru: "Посчитать остаток error budget за 30 дней при SLO 99.9%:",
+            en: "Compute remaining 30-day error budget for a 99.9% SLO:"
           },
-          code: `# Compute 30-day 99.9% SLO budget after 18 bad minutes
-python3 error_budget.py --slo 99.9 --days 30 --bad-minutes 18
-
-# Run repository unit tests
+          code: `python3 error_budget.py --slo 99.9 --days 30 --bad-minutes 18
 python3 -m pytest -q`
         }
       ];
 
       const STACK = [
-        {
-          title: { en: "Cloud & Linux", ru: "Облако и Linux" },
-          items: ["AWS (VPC, EKS, RDS, ECR)", "IAM / OIDC", "S3 & DynamoDB", "Linux", "Nginx", "PostgreSQL", "UFW / Fail2ban", "cloud-init"]
-        },
-        {
-          title: { en: "Containers & GitOps", ru: "Контейнеры и GitOps" },
-          items: ["Docker", "Docker Compose", "Kubernetes", "kind / kubeadm", "Helm v3", "Kustomize", "Argo CD", "NetworkPolicy"]
-        },
-        {
-          title: { en: "CI/CD & Validation", ru: "CI/CD и валидация" },
-          items: ["GitHub Actions", "GitLab CI", "Jenkins", "Terraform", "Ansible", "kubeconform", "tflint", "ruff"]
-        },
-        {
-          title: { en: "Observability & SRE", ru: "Наблюдаемость и SRE" },
-          items: ["Prometheus", "Alertmanager", "Loki & Promtail", "Grafana", "Blackbox Exporter", "Zabbix", "promtool", "SLO Burn-Rate"]
-        },
-        {
-          title: { en: "Security & Supply Chain", ru: "Безопасность и supply chain" },
-          items: ["Trivy", "Gitleaks", "Hadolint", "Sigstore cosign", "GHCR OCI", "Non-root / Read-only FS", "shellcheck", "pre-commit"]
-        },
-        {
-          title: { en: "Languages & Formats", ru: "Языки и форматы" },
-          items: ["Python", "Bash", "PowerShell", "HCL", "YAML", "JSON Schema", "Go Template", "Dockerfile"]
-        }
+        { k: { ru: "Системы и облако", en: "Systems & cloud" }, v: "AWS (VPC, EKS, RDS, ECR, IAM/OIDC, S3, DynamoDB), Linux, Terraform, Ansible, Nginx, PostgreSQL, UFW, Fail2ban, cloud-init" },
+        { k: { ru: "Контейнеры", en: "Containers" }, v: "Docker, Docker Compose, Kubernetes (kind / kubeadm / EKS), Helm v3, Kustomize, Argo CD" },
+        { k: { ru: "CI/CD и проверки", en: "CI/CD & checks" }, v: "GitHub Actions, GitLab CI, Jenkins, kubeconform, tflint, hadolint, shellcheck, ruff, Trivy, Gitleaks, cosign" },
+        { k: { ru: "Мониторинг", en: "Observability" }, v: "Prometheus, Alertmanager, Loki, Promtail, Grafana, Blackbox exporter, Zabbix, promtool" },
+        { k: { ru: "Языки", en: "Languages" }, v: "Python, Bash, PowerShell, YAML, HCL" }
       ];
 
       const CONTACTS = [
-        {
-          label: { en: "Telegram", ru: "Telegram" },
-          value: "@valentin_06",
-          href: "https://t.me/valentin_06",
-          copy: null
-        },
-        {
-          label: { en: "Primary Email", ru: "Основная почта" },
-          value: "vavdonin.84@mail.ru",
-          href: "mailto:vavdonin.84@mail.ru",
-          copy: "vavdonin.84@mail.ru"
-        },
-        {
-          label: { en: "Secondary Email", ru: "Дополнительная почта" },
-          value: "valentinavdonin531@gmail.com",
-          href: "mailto:valentinavdonin531@gmail.com",
-          copy: "valentinavdonin531@gmail.com"
-        },
-        {
-          label: { en: "GitHub Profile", ru: "Профиль GitHub" },
-          value: "github.com/qwertqaze102-prog",
-          href: "https://github.com/qwertqaze102-prog",
-          copy: null
-        },
-        {
-          label: { en: "Repository Index", ru: "Индекс репозиториев" },
-          value: "devops-portfolio-hub",
-          href: "https://github.com/qwertqaze102-prog/devops-portfolio-hub",
-          copy: null
-        },
-        {
-          label: { en: "Security Policy", ru: "Политика безопасности" },
-          value: ".github/SECURITY.md",
-          href: "https://github.com/qwertqaze102-prog/.github/blob/main/SECURITY.md",
-          copy: null
-        }
+        { k: "Telegram", v: "@valentin_06", href: "https://t.me/valentin_06", copy: null },
+        { k: { ru: "Почта", en: "Email" }, v: "vavdonin.84@mail.ru", href: "mailto:vavdonin.84@mail.ru", copy: "vavdonin.84@mail.ru" },
+        { k: { ru: "Почта (доп.)", en: "Email (alt)" }, v: "valentinavdonin531@gmail.com", href: "mailto:valentinavdonin531@gmail.com", copy: "valentinavdonin531@gmail.com" },
+        { k: "GitHub", v: "github.com/qwertqaze102-prog", href: "https://github.com/qwertqaze102-prog", copy: null },
+        { k: { ru: "Индекс репо", en: "Repo index" }, v: "devops-portfolio-hub", href: "https://github.com/qwertqaze102-prog/devops-portfolio-hub", copy: null },
+        { k: "Security", v: ".github/SECURITY.md", href: "https://github.com/qwertqaze102-prog/.github/blob/main/SECURITY.md", copy: null }
       ];
 
       const CATEGORIES = [
-        { id: "all", labelKey: "catAll" },
-        { id: "platform", labelKey: "catPlatform" },
-        { id: "k8s", labelKey: "catK8s" },
-        { id: "cicd", labelKey: "catCICD" },
-        { id: "obs", labelKey: "catObs" },
-        { id: "tools", labelKey: "catTools" }
+        { id: "all", key: "catAll" },
+        { id: "platform", key: "catPlatform" },
+        { id: "k8s", key: "catK8s" },
+        { id: "cicd", key: "catCICD" },
+        { id: "obs", key: "catObs" },
+        { id: "tools", key: "catTools" }
       ];
 
-      function storageGet(k) {
+      function getStore(k) {
         try { return localStorage.getItem(k); } catch { return null; }
       }
-      function storageSet(k, v) {
+      function setStore(k, v) {
         try { localStorage.setItem(k, v); } catch {}
       }
 
       const state = {
         lang: (function () {
-          const saved = storageGet("lang");
-          if (saved === "ru" || saved === "en") return saved;
+          const s = getStore("lang");
+          if (s === "ru" || s === "en") return s;
           return (navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en";
         })(),
-        stageId: "provision",
         filter: "all",
         query: "",
-        snippetId: "kdiag",
-        activeModal: null
+        snippet: "kdiag",
+        modalProject: null,
+        highlight: null
       };
 
       const root = document.documentElement;
       const toastEl = document.getElementById("toast");
       let toastTimer = null;
 
-      function showToast(msg) {
+      function toast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1900);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
       }
 
-      async function copyText(text) {
+      async function copyText(str) {
         const t = UI[state.lang];
         try {
-          await navigator.clipboard.writeText(text);
-          showToast(t.copiedToast);
+          await navigator.clipboard.writeText(str);
+          toast(t.copied);
         } catch {
-          showToast(t.copyFailedToast);
+          toast(t.copyFail);
         }
       }
 
-      function iconSvg(name) {
-        const paths = {
-          layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
-          shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
-          git: '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>',
-          activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'
-        };
-        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || "") + '</svg>';
-      }
-
-      function applyThemeIcon() {
-        const cur = root.getAttribute("data-theme") ||
+      function currentTheme() {
+        return root.getAttribute("data-theme") ||
           (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        const icon = document.getElementById("themeIcon");
-        if (cur === "dark") {
-          icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-        } else {
-          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-        }
       }
 
-      const savedTheme = storageGet("theme");
+      function updateThemeLabel() {
+        const t = UI[state.lang];
+        const btn = document.getElementById("themeToggle");
+        btn.textContent = currentTheme() === "dark" ? t.themeLight : t.themeDark;
+      }
+
+      const savedTheme = getStore("theme");
       if (savedTheme === "dark" || savedTheme === "light") {
         root.setAttribute("data-theme", savedTheme);
       }
-      applyThemeIcon();
 
       document.getElementById("themeToggle").addEventListener("click", () => {
-        const cur = root.getAttribute("data-theme") ||
-          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        const next = cur === "dark" ? "light" : "dark";
+        const next = currentTheme() === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
-        storageSet("theme", next);
-        applyThemeIcon();
+        setStore("theme", next);
+        updateThemeLabel();
       });
 
-      const menuBtn = document.getElementById("menuToggle");
-      const mobileNav = document.getElementById("mobileNav");
-      menuBtn.addEventListener("click", () => {
-        const open = mobileNav.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(open));
-      });
-      mobileNav.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => {
-          mobileNav.classList.remove("open");
-          menuBtn.setAttribute("aria-expanded", "false");
+      function renderHeroP2() {
+        const el = document.getElementById("heroP2");
+        if (state.lang === "ru") {
+          el.innerHTML = 'Всё, что лежит ниже, — открытые наработки под лицензией MIT с проверками в GitHub Actions. Написать можно в <a href="https://t.me/valentin_06">Telegram</a>, на <a href="mailto:vavdonin.84@mail.ru">vavdonin.84@mail.ru</a> или <a href="mailto:valentinavdonin531@gmail.com">valentinavdonin531@gmail.com</a>. Код — на <a href="https://github.com/qwertqaze102-prog">GitHub</a>.';
+        } else {
+          el.innerHTML = 'Everything below is MIT-licensed and tested in GitHub Actions. Reach me on <a href="https://t.me/valentin_06">Telegram</a>, at <a href="mailto:vavdonin.84@mail.ru">vavdonin.84@mail.ru</a> or <a href="mailto:valentinavdonin531@gmail.com">valentinavdonin531@gmail.com</a>, or browse <a href="https://github.com/qwertqaze102-prog">GitHub</a>.';
+        }
+      }
+
+      function renderFlowNotes() {
+        const el = document.getElementById("flowNotes");
+        el.innerHTML = "";
+        FLOW_NOTES.forEach((n) => {
+          const d = document.createElement("div");
+          d.innerHTML = n[state.lang];
+          el.appendChild(d);
         });
-      });
+      }
 
-      function renderPipeline() {
-        const wrap = document.getElementById("pipelineStages");
-        wrap.innerHTML = "";
-        STAGES.forEach((s) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "stage-btn";
-          btn.setAttribute("aria-pressed", String(s.id === state.stageId));
-          const num = document.createElement("span");
-          num.className = "stage-num";
-          num.textContent = s.num;
-          const title = document.createElement("div");
-          title.className = "stage-title";
-          title.textContent = s.title[state.lang];
-          const tools = document.createElement("div");
-          tools.className = "stage-tools";
-          tools.textContent = s.tools;
-          btn.append(num, title, tools);
-          btn.addEventListener("click", () => {
-            state.stageId = s.id;
-            renderPipeline();
-          });
-          wrap.appendChild(btn);
-        });
-
-        const active = STAGES.find((s) => s.id === state.stageId) || STAGES[0];
-        const detail = document.getElementById("stageDetail");
-        detail.innerHTML = "";
-
-        const left = document.createElement("div");
-        left.className = "stage-detail-text";
-        const h3 = document.createElement("h3");
-        h3.textContent = active.num + " · " + active.title[state.lang];
-        const p = document.createElement("p");
-        p.textContent = active.desc[state.lang];
-        const chips = document.createElement("div");
-        chips.className = "stage-repos";
-        active.repos.forEach((name) => {
-          const a = document.createElement("a");
-          a.className = "repo-chip";
-          a.href = "https://github.com/qwertqaze102-prog/" + name;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = name;
-          chips.appendChild(a);
-        });
-        left.append(h3, p, chips);
-
-        const cta = document.createElement("button");
-        cta.type = "button";
-        cta.className = "btn btn-secondary";
-        cta.textContent = UI[state.lang].filterStageBtn;
-        cta.addEventListener("click", () => {
-          state.filter = active.filter;
+      document.querySelectorAll("[data-jump]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const name = a.getAttribute("data-jump");
+          state.filter = "all";
           state.query = "";
+          state.highlight = name;
           document.getElementById("searchInput").value = "";
           renderFilters();
           renderProjects();
-          document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+          const target = document.getElementById("repo-" + name);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => {
+              state.highlight = null;
+              target.classList.remove("highlight");
+            }, 2200);
+          }
         });
-
-        detail.append(left, cta);
-      }
+      });
 
       function renderFilters() {
         const bar = document.getElementById("filterBar");
@@ -2202,264 +1535,240 @@ python3 -m pytest -q`
           const count = cat.id === "all"
             ? PROJECTS.length
             : PROJECTS.filter((p) => p.categories.includes(cat.id)).length;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "filter-btn";
-          btn.setAttribute("aria-pressed", String(state.filter === cat.id));
-          btn.textContent = UI[state.lang][cat.labelKey] + " (" + count + ")";
-          btn.addEventListener("click", () => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "filter-btn" + (state.filter === cat.id ? " active" : "");
+          b.setAttribute("aria-pressed", String(state.filter === cat.id));
+          b.innerHTML = UI[state.lang][cat.key] + ' <span class="filter-count">' + count + "</span>";
+          b.addEventListener("click", () => {
             state.filter = cat.id;
             renderFilters();
             renderProjects();
           });
-          bar.appendChild(btn);
+          bar.appendChild(b);
         });
       }
 
       function renderProjects() {
-        const grid = document.getElementById("projectsGrid");
+        const list = document.getElementById("projectsList");
         const t = UI[state.lang];
         const q = state.query.trim().toLowerCase();
-        const filtered = PROJECTS.filter((p) => {
-          const catOk = state.filter === "all" || p.categories.includes(state.filter);
-          if (!catOk) return false;
+        const items = PROJECTS.filter((p) => {
+          if (state.filter !== "all" && !p.categories.includes(state.filter)) return false;
           if (!q) return true;
-          const hay = (p.name + " " + p.tags.join(" ") + " " + p.desc.en + " " + p.desc.ru).toLowerCase();
+          const hay = [
+            p.name,
+            p.version,
+            p.tags.join(" "),
+            p.desc.ru,
+            p.desc.en,
+            p.highlights.ru.join(" "),
+            p.highlights.en.join(" ")
+          ].join(" ").toLowerCase();
           return hay.includes(q);
         });
 
-        grid.innerHTML = "";
-        if (!filtered.length) {
-          const empty = document.createElement("div");
-          empty.className = "empty-state";
-          empty.textContent = t.noResults;
-          grid.appendChild(empty);
+        list.innerHTML = "";
+        if (!items.length) {
+          const li = document.createElement("li");
+          li.className = "empty-row";
+          li.textContent = t.noResults;
+          list.appendChild(li);
           return;
         }
 
-        filtered.forEach((p) => {
-          const card = document.createElement("article");
-          card.className = "project-card";
+        items.forEach((p) => {
+          const li = document.createElement("li");
+          li.id = "repo-" + p.name;
+          li.className = "repo-item" + (state.highlight === p.name ? " highlight" : "");
 
-          const top = document.createElement("div");
-          top.className = "card-top";
-          const h3 = document.createElement("h3");
-          h3.className = "card-title";
-          const link = document.createElement("a");
-          link.href = "https://github.com/qwertqaze102-prog/" + p.name;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = p.name;
-          h3.appendChild(link);
-          const badge = document.createElement("span");
-          badge.className = "version-badge";
-          badge.textContent = p.version;
-          top.append(h3, badge);
+          const left = document.createElement("div");
+          left.className = "repo-head";
+          const a = document.createElement("a");
+          a.href = "https://github.com/qwertqaze102-prog/" + p.name;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = p.name;
+          const sub = document.createElement("span");
+          sub.className = "repo-sub";
+          sub.textContent = p.version + " · " + p.tags.slice(0, 3).join(", ");
+          left.append(a, sub);
 
+          const right = document.createElement("div");
+          right.className = "repo-body";
           const desc = document.createElement("p");
-          desc.className = "card-desc";
           desc.textContent = p.desc[state.lang];
 
-          const tagRow = document.createElement("div");
-          tagRow.className = "tag-row";
-          p.tags.forEach((tag) => {
-            const s = document.createElement("span");
-            s.className = "tag";
-            s.textContent = tag;
-            tagRow.appendChild(s);
-          });
+          const actions = document.createElement("div");
+          actions.className = "repo-actions";
 
-          const foot = document.createElement("div");
-          foot.className = "card-footer";
-          const links = document.createElement("div");
-          links.className = "card-links";
+          const more = document.createElement("button");
+          more.type = "button";
+          more.textContent = t.detailsBtn;
+          more.addEventListener("click", () => openModal(p));
 
-          const aRel = document.createElement("a");
-          aRel.href = "https://github.com/qwertqaze102-prog/" + p.name + "/releases/tag/" + p.version;
-          aRel.target = "_blank";
-          aRel.rel = "noopener noreferrer";
-          aRel.textContent = t.releaseLink;
+          const rel = document.createElement("a");
+          rel.href = "https://github.com/qwertqaze102-prog/" + p.name + "/releases/tag/" + p.version;
+          rel.target = "_blank";
+          rel.rel = "noopener noreferrer";
+          rel.textContent = t.releaseLink;
 
-          const aCi = document.createElement("a");
-          aCi.href = "https://github.com/qwertqaze102-prog/" + p.name + "/actions";
-          aCi.target = "_blank";
-          aCi.rel = "noopener noreferrer";
-          aCi.textContent = t.ciLink;
+          const ci = document.createElement("a");
+          ci.href = "https://github.com/qwertqaze102-prog/" + p.name + "/actions";
+          ci.target = "_blank";
+          ci.rel = "noopener noreferrer";
+          ci.textContent = t.ciLink;
 
-          links.append(aRel, aCi);
+          actions.append(more, document.createTextNode("·"), rel, document.createTextNode("·"), ci);
           p.extraLinks.forEach((ex) => {
-            const a = document.createElement("a");
-            a.href = ex.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.textContent = t[ex.labelKey];
-            links.appendChild(a);
+            const ea = document.createElement("a");
+            ea.href = ex.url;
+            ea.target = "_blank";
+            ea.rel = "noopener noreferrer";
+            ea.textContent = t[ex.key];
+            actions.append(document.createTextNode("·"), ea);
           });
 
-          const detBtn = document.createElement("button");
-          detBtn.type = "button";
-          detBtn.className = "details-btn";
-          detBtn.textContent = t.detailsBtn;
-          detBtn.addEventListener("click", () => openModal(p));
-
-          foot.append(links, detBtn);
-          card.append(top, desc, tagRow, foot);
-          grid.appendChild(card);
+          right.append(desc, actions);
+          li.append(left, right);
+          list.appendChild(li);
         });
       }
 
-      function renderPillars() {
-        const grid = document.getElementById("pillarsGrid");
+      function renderNotes() {
+        const grid = document.getElementById("notesGrid");
         grid.innerHTML = "";
-        PILLARS.forEach((item) => {
-          const card = document.createElement("div");
-          card.className = "pillar-card";
-          const ico = document.createElement("div");
-          ico.className = "pillar-icon";
-          ico.innerHTML = iconSvg(item.icon);
-          const h3 = document.createElement("h3");
-          h3.textContent = item.title[state.lang];
+        NOTES.forEach((n) => {
+          const div = document.createElement("div");
+          div.className = "note-item";
+          const h = document.createElement("h3");
+          h.textContent = n.title[state.lang];
           const p = document.createElement("p");
-          p.textContent = item.text[state.lang];
-          card.append(ico, h3, p);
-          grid.appendChild(card);
+          p.textContent = n.text[state.lang];
+          div.append(h, p);
+          grid.appendChild(div);
         });
       }
 
-      function renderSnippets() {
-        const tabs = document.getElementById("snippetTabs");
+      function renderCli() {
+        const tabs = document.getElementById("cliTabs");
         tabs.innerHTML = "";
         SNIPPETS.forEach((sn) => {
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "snippet-tab";
-          b.setAttribute("aria-pressed", String(sn.id === state.snippetId));
+          b.className = "cli-tab" + (state.snippet === sn.id ? " active" : "");
+          b.setAttribute("aria-pressed", String(state.snippet === sn.id));
           b.textContent = sn.label;
           b.addEventListener("click", () => {
-            state.snippetId = sn.id;
-            renderSnippets();
+            state.snippet = sn.id;
+            renderCli();
           });
           tabs.appendChild(b);
         });
-
-        const active = SNIPPETS.find((s) => s.id === state.snippetId) || SNIPPETS[0];
-        const meta = document.getElementById("snippetMeta");
-        meta.innerHTML = "";
-        meta.append(document.createTextNode(active.desc[state.lang] + " · " + UI[state.lang].sourceLabel + ": "));
+        const cur = SNIPPETS.find((s) => s.id === state.snippet) || SNIPPETS[0];
+        const cap = document.getElementById("cliCaption");
+        cap.innerHTML = "";
+        cap.append(document.createTextNode(cur.desc[state.lang] + " (" + UI[state.lang].srcRepo + " "));
         const a = document.createElement("a");
-        a.href = "https://github.com/qwertqaze102-prog/" + active.repo;
+        a.href = "https://github.com/qwertqaze102-prog/" + cur.repo;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = active.repo;
-        meta.appendChild(a);
-
-        document.getElementById("snippetCode").textContent = active.code;
+        a.textContent = cur.repo;
+        cap.append(a, document.createTextNode(")"));
+        document.getElementById("cliCode").textContent = cur.code;
       }
 
-      document.getElementById("copySnippetBtn").addEventListener("click", () => {
-        const active = SNIPPETS.find((s) => s.id === state.snippetId) || SNIPPETS[0];
-        copyText(active.code);
+      document.getElementById("copyCliBtn").addEventListener("click", () => {
+        const cur = SNIPPETS.find((s) => s.id === state.snippet) || SNIPPETS[0];
+        copyText(cur.code);
       });
 
       function renderStack() {
-        const grid = document.getElementById("stackGrid");
-        grid.innerHTML = "";
-        STACK.forEach((group) => {
-          const card = document.createElement("div");
-          card.className = "stack-card";
-          const h3 = document.createElement("h3");
-          h3.textContent = group.title[state.lang];
-          const items = document.createElement("div");
-          items.className = "stack-items";
-          group.items.forEach((label) => {
-            const chip = document.createElement("span");
-            chip.className = "stack-chip";
-            chip.textContent = label;
-            items.appendChild(chip);
-          });
-          card.append(h3, items);
-          grid.appendChild(card);
+        const dl = document.getElementById("stackDl");
+        dl.innerHTML = "";
+        STACK.forEach((row) => {
+          const dt = document.createElement("dt");
+          dt.textContent = row.k[state.lang];
+          const dd = document.createElement("dd");
+          dd.textContent = row.v;
+          dl.append(dt, dd);
         });
       }
 
       function renderContacts() {
-        const grid = document.getElementById("contactGrid");
-        grid.innerHTML = "";
+        const ul = document.getElementById("contactList");
+        ul.innerHTML = "";
         CONTACTS.forEach((c) => {
-          const card = document.createElement("div");
-          card.className = "contact-card";
-          const lbl = document.createElement("div");
-          lbl.className = "contact-label";
-          lbl.textContent = c.label[state.lang];
-          const val = document.createElement("div");
-          val.className = "contact-val";
+          const li = document.createElement("li");
+          const lbl = document.createElement("span");
+          lbl.className = "c-label";
+          lbl.textContent = typeof c.k === "string" ? c.k : c.k[state.lang];
+          const val = document.createElement("span");
+          val.className = "c-val";
           const a = document.createElement("a");
           a.href = c.href;
           if (c.href.startsWith("https://")) {
             a.target = "_blank";
             a.rel = "noopener noreferrer";
           }
-          a.textContent = c.value;
+          a.textContent = c.v;
           val.appendChild(a);
-          card.append(lbl, val);
           if (c.copy) {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "mini-copy";
-            btn.textContent = UI[state.lang].btnCopy;
+            btn.className = "copy-inline";
+            btn.textContent = UI[state.lang].copyBtn;
             btn.addEventListener("click", () => copyText(c.copy));
-            card.appendChild(btn);
+            val.appendChild(btn);
           }
-          grid.appendChild(card);
+          li.append(lbl, val);
+          ul.appendChild(li);
         });
       }
 
       const backdrop = document.getElementById("modalBackdrop");
-      function openModal(project) {
-        state.activeModal = project;
+      function openModal(p) {
+        state.modalProject = p;
         const t = UI[state.lang];
-        document.getElementById("modalTitle").textContent = project.name;
-        document.getElementById("modalSub").textContent = project.version + " · " + project.tags.join(" · ");
-        document.getElementById("modalDesc").textContent = project.desc[state.lang];
-        document.getElementById("modalHighlightsLabel").textContent = t.modalHighlights;
-        document.getElementById("modalChecksLabel").textContent = t.modalChecks;
+        document.getElementById("modalTitle").textContent = p.name;
+        document.getElementById("modalMeta").textContent = p.version + " · " + p.tags.join(", ");
+        document.getElementById("modalDesc").textContent = p.desc[state.lang];
+        document.getElementById("modalHLTitle").textContent = t.modalHL;
+        document.getElementById("modalCITitle").textContent = t.modalCI;
 
-        const hl = document.getElementById("modalHighlights");
+        const hl = document.getElementById("modalHL");
         hl.innerHTML = "";
-        project.highlights[state.lang].forEach((line) => {
+        p.highlights[state.lang].forEach((s) => {
           const li = document.createElement("li");
-          li.textContent = line;
+          li.textContent = s;
           hl.appendChild(li);
         });
 
-        const ck = document.getElementById("modalChecks");
-        ck.innerHTML = "";
-        project.checks[state.lang].forEach((line) => {
+        const ci = document.getElementById("modalCI");
+        ci.innerHTML = "";
+        p.checks[state.lang].forEach((s) => {
           const li = document.createElement("li");
-          li.textContent = line;
-          ck.appendChild(li);
+          li.textContent = s;
+          ci.appendChild(li);
         });
 
-        const actions = document.getElementById("modalActions");
-        actions.innerHTML = "";
-        const makeLink = (href, text, cls) => {
+        const links = document.getElementById("modalLinks");
+        links.innerHTML = "";
+        const mk = (href, text) => {
           const a = document.createElement("a");
           a.href = href;
           a.target = "_blank";
           a.rel = "noopener noreferrer";
-          a.className = cls;
           a.textContent = text;
           return a;
         };
-        actions.appendChild(makeLink("https://github.com/qwertqaze102-prog/" + project.name, t.openRepo, "btn btn-primary"));
-        actions.appendChild(makeLink("https://github.com/qwertqaze102-prog/" + project.name + "/releases/tag/" + project.version, t.openRelease, "btn btn-secondary"));
-        actions.appendChild(makeLink("https://github.com/qwertqaze102-prog/" + project.name + "/actions", t.openCI, "btn btn-secondary"));
-        project.extraLinks.forEach((ex) => {
-          if (ex.labelKey === "ruReadmeLink") {
-            actions.appendChild(makeLink(ex.url, t.openRuReadme, "btn btn-secondary"));
-          } else {
-            actions.appendChild(makeLink(ex.url, t[ex.labelKey], "btn btn-secondary"));
-          }
+        links.append(
+          mk("https://github.com/qwertqaze102-prog/" + p.name, t.openRepo),
+          mk("https://github.com/qwertqaze102-prog/" + p.name + "/releases/tag/" + p.version, t.openRelease),
+          mk("https://github.com/qwertqaze102-prog/" + p.name + "/actions", t.openCI)
+        );
+        p.extraLinks.forEach((ex) => {
+          links.appendChild(mk(ex.url, ex.key === "ruReadme" ? t.openRu : t[ex.key]));
         });
 
         backdrop.classList.add("open");
@@ -2467,7 +1776,7 @@ python3 -m pytest -q`
       }
 
       function closeModal() {
-        state.activeModal = null;
+        state.modalProject = null;
         backdrop.classList.remove("open");
       }
 
@@ -2484,39 +1793,43 @@ python3 -m pytest -q`
         renderProjects();
       });
 
-      function applyLanguage(lang) {
+      function setLang(lang) {
         state.lang = lang;
-        storageSet("lang", lang);
+        setStore("lang", lang);
         const t = UI[lang];
         root.setAttribute("lang", lang);
         document.title = t.pageTitle;
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) metaDesc.setAttribute("content", t.pageDesc);
+        const meta = document.querySelector('meta[name="description"]');
+        if (meta) meta.setAttribute("content", t.pageDesc);
 
         document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (t[key] !== undefined) el.textContent = t[key];
+          const k = el.getAttribute("data-i18n");
+          if (t[k] !== undefined) el.textContent = t[k];
         });
         document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-        document.querySelectorAll(".lang-btn").forEach((btn) => {
-          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          const active = b.getAttribute("data-lang") === lang;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
         });
 
-        renderPipeline();
+        updateThemeLabel();
+        renderHeroP2();
+        renderFlowNotes();
         renderFilters();
         renderProjects();
-        renderPillars();
-        renderSnippets();
+        renderNotes();
+        renderCli();
         renderStack();
         renderContacts();
-        if (state.activeModal) openModal(state.activeModal);
+        if (state.modalProject) openModal(state.modalProject);
       }
 
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.addEventListener("click", () => setLang(b.getAttribute("data-lang")));
       });
 
-      applyLanguage(state.lang);
+      setLang(state.lang);
     })();
   </script>
 </body>
