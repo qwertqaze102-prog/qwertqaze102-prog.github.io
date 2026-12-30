@@ -18,86 +18,86 @@
   <meta name="twitter:image" content="https://devops-1.localhost.cc/og-card.svg" />
   <style>
     :root {
-      --bg: #fafaf8;
+      --bg: #ffffff;
       --bg-elev: #ffffff;
-      --surface: #f2f1ec;
-      --surface-2: #eae8e1;
-      --ink: #1c1917;
-      --muted: #57534e;
-      --faint: #78716c;
-      --line: #e2dfd7;
-      --line-strong: #cfc9bd;
-      --accent: #1d4ed8;
-      --accent-soft: rgba(29, 78, 216, 0.08);
+      --surface: #f6f8fa;
+      --surface-2: #eaeef2;
+      --ink: #1f2328;
+      --muted: #59636e;
+      --faint: #656d76;
+      --line: #d0d7de;
+      --line-strong: #afb8c1;
+      --accent: #0969da;
+      --accent-soft: rgba(9, 105, 218, 0.08);
       --accent-ink: #ffffff;
-      --ok: #15803d;
-      --ok-soft: rgba(21, 128, 61, 0.1);
-      --term-bg: #171715;
-      --term-ink: #e8e6e0;
-      --term-muted: #9a968c;
-      --term-accent: #7aa2f7;
-      --term-green: #6ee7b7;
-      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
-      --shadow-md: 0 10px 30px rgba(28, 25, 23, 0.08);
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.22);
-      --header-bg: rgba(250, 250, 248, 0.86);
-      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --radius: 10px;
+      --ok: #1a7f37;
+      --ok-soft: rgba(26, 127, 55, 0.1);
+      --term-bg: #0d1117;
+      --term-ink: #e6edf3;
+      --term-muted: #8b949e;
+      --term-accent: #58a6ff;
+      --term-green: #3fb950;
+      --shadow-sm: 0 1px 0 rgba(31, 35, 40, 0.04);
+      --shadow-md: 0 6px 18px rgba(31, 35, 40, 0.08);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.25);
+      --header-bg: rgba(246, 248, 250, 0.92);
+      --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --radius: 6px;
       --radius-sm: 6px;
       --container: 1080px;
     }
 
     html[data-theme="dark"] {
-      --bg: #121210;
-      --bg-elev: #1a1a17;
-      --surface: #1f1f1b;
-      --surface-2: #282823;
-      --ink: #ecebe6;
-      --muted: #b0ada5;
-      --faint: #8c8880;
-      --line: #2c2c27;
-      --line-strong: #3d3d36;
-      --accent: #7aa2f7;
-      --accent-soft: rgba(122, 162, 247, 0.12);
-      --accent-ink: #0f172a;
-      --ok: #4ade80;
-      --ok-soft: rgba(74, 222, 128, 0.12);
-      --term-bg: #0e0e0c;
-      --term-ink: #e8e6e0;
-      --term-muted: #8a877e;
-      --term-accent: #7aa2f7;
-      --term-green: #6ee7b7;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
-      --header-bg: rgba(18, 18, 16, 0.86);
+      --bg: #0d1117;
+      --bg-elev: #161b22;
+      --surface: #161b22;
+      --surface-2: #21262d;
+      --ink: #e6edf3;
+      --muted: #9198a1;
+      --faint: #8b949e;
+      --line: #30363d;
+      --line-strong: #484f58;
+      --accent: #58a6ff;
+      --accent-soft: rgba(56, 139, 253, 0.14);
+      --accent-ink: #0d1117;
+      --ok: #3fb950;
+      --ok-soft: rgba(63, 185, 80, 0.14);
+      --term-bg: #010409;
+      --term-ink: #e6edf3;
+      --term-muted: #8b949e;
+      --term-accent: #58a6ff;
+      --term-green: #3fb950;
+      --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(1, 4, 9, 0.55);
+      --header-bg: rgba(1, 4, 9, 0.9);
     }
 
     @media (prefers-color-scheme: dark) {
       html:not([data-theme="light"]) {
-        --bg: #121210;
-        --bg-elev: #1a1a17;
-        --surface: #1f1f1b;
-        --surface-2: #282823;
-        --ink: #ecebe6;
-        --muted: #b0ada5;
-        --faint: #8c8880;
-        --line: #2c2c27;
-        --line-strong: #3d3d36;
-        --accent: #7aa2f7;
-        --accent-soft: rgba(122, 162, 247, 0.12);
-        --accent-ink: #0f172a;
-        --ok: #4ade80;
-        --ok-soft: rgba(74, 222, 128, 0.12);
-        --term-bg: #0e0e0c;
-        --term-ink: #e8e6e0;
-        --term-muted: #8a877e;
-        --term-accent: #7aa2f7;
-        --term-green: #6ee7b7;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-        --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
-        --header-bg: rgba(18, 18, 16, 0.86);
+        --bg: #0d1117;
+        --bg-elev: #161b22;
+        --surface: #161b22;
+        --surface-2: #21262d;
+        --ink: #e6edf3;
+        --muted: #9198a1;
+        --faint: #8b949e;
+        --line: #30363d;
+        --line-strong: #484f58;
+        --accent: #58a6ff;
+        --accent-soft: rgba(56, 139, 253, 0.14);
+        --accent-ink: #0d1117;
+        --ok: #3fb950;
+        --ok-soft: rgba(63, 185, 80, 0.14);
+        --term-bg: #010409;
+        --term-ink: #e6edf3;
+        --term-muted: #8b949e;
+        --term-accent: #58a6ff;
+        --term-green: #3fb950;
+        --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 8px 24px rgba(1, 4, 9, 0.55);
+        --header-bg: rgba(1, 4, 9, 0.9);
       }
     }
 
@@ -1074,6 +1074,91 @@
     }
     @media (max-width: 520px) {
       .quick-strip { grid-template-columns: 1fr; }
+    }
+
+    /* GitHub Primer alignment */
+    .hero h1 { font-weight: 600; letter-spacing: -0.025em; }
+    .section h2 { font-weight: 600; letter-spacing: -0.02em; }
+    .btn-primary {
+      background: #1f883d;
+      color: #ffffff;
+      border-color: rgba(31, 35, 40, 0.15);
+    }
+    html[data-theme="dark"] .btn-primary {
+      background: #238636;
+      color: #ffffff;
+      border-color: rgba(240, 246, 252, 0.1);
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .btn-primary {
+        background: #238636;
+        color: #ffffff;
+        border-color: rgba(240, 246, 252, 0.1);
+      }
+    }
+    .btn-primary:hover { filter: brightness(1.06); opacity: 1; }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--line);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: var(--line-strong);
+    }
+    .project-card:hover {
+      transform: none;
+      box-shadow: var(--shadow-sm);
+      border-color: var(--line-strong);
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .repo-ico {
+      color: var(--faint);
+      flex-shrink: 0;
+    }
+    .version-badge {
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-weight: 500;
+      border-color: var(--line);
+      background: var(--surface);
+    }
+    .tag {
+      border-radius: 999px;
+      padding: 2px 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .brand-mark { border-radius: 50%; }
+    .avatar-card img { border-radius: 50%; }
+    .stage-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 0 2px 0 var(--accent);
+    }
+    .ci-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .terminal-card {
+      border-color: #30363d;
+      border-radius: 6px;
     }
   </style>
 </head>
@@ -2283,6 +2368,11 @@ python3 -m pytest -q`
           top.className = "card-top";
           const h3 = document.createElement("h3");
           h3.className = "card-title";
+          const rico = document.createElement("span");
+          rico.className = "repo-ico";
+          rico.setAttribute("aria-hidden", "true");
+          rico.innerHTML = '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>';
+          h3.appendChild(rico);
           const link = document.createElement("a");
           link.href = "https://github.com/qwertqaze102-prog/" + p.name;
           link.target = "_blank";
@@ -2322,7 +2412,7 @@ python3 -m pytest -q`
           aCi.href = "https://github.com/qwertqaze102-prog/" + p.name + "/actions";
           aCi.target = "_blank";
           aCi.rel = "noopener noreferrer";
-          aCi.textContent = t.ciLink;
+          aCi.innerHTML = '<span class="ci-dot" aria-hidden="true"></span>' + t.ciLink;
 
           links.append(aRel, aCi);
           p.extraLinks.forEach((ex) => {
