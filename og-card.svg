@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#161614"/>
+  <rect x="64" y="64" width="1072" height="502" rx="18" fill="#1f1f1c" stroke="#2e2e2a" stroke-width="2"/>
+  <text x="116" y="210" fill="#ecebe7" font-family="Georgia, serif" font-size="68" font-weight="400">Valentin Avdonin</text>
+  <text x="116" y="274" fill="#7aa2f7" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="28">DevOps · SRE · Platform Engineer</text>
+  <text x="116" y="362" fill="#b0ada6" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24">AWS · Terraform · Kubernetes · Helm · Argo CD</text>
+  <text x="116" y="406" fill="#b0ada6" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24">GitLab CI/CD · GitHub Actions · Prometheus · Grafana</text>
+  <line x1="116" y1="458" x2="1084" y2="458" stroke="#2e2e2a" stroke-width="2"/>
+  <text x="116" y="510" fill="#8a8780" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="22">qwertqaze102-prog.github.io · github.com/qwertqaze102-prog</text>
+</svg>
